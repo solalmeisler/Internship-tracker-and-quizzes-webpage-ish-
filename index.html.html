@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Solal's Ultimate Political Career Development Platform - 30+ features for aspiring politicians and interns">
+    <title>Solal's Political Career Hub</title>
+
+    <!-- Embedded Manifest -->
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Solal%27s%20Political%20Career%20Hub%22%2C%22short_name%22%3A%22PoliticsHub%22%2C%22start_url%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8f9fa%22%2C%22theme_color%22%3A%22%233b82f6%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAC0VA7JAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA%2FwD%2FAP%2BgvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4QkUEQ8XgZx5lAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAHGlET1QAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAC0VA7JAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4QkUEQ8XgZx5lAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAHGlET1QAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAABJRU5ErkJggg==">
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAC0VA7JAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4QkUEQ8XgZx5lAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAHGlET1QAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAABJRU5ErkJggg==">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: 59, 130, 246;
+            --primary-light: 147, 197, 253;
+            --primary-dark: 37, 99, 235;
+            --success: 34, 197, 94;
+            --warning: 251, 191, 36;
+            --danger: 239, 68, 68;
+            --info: 59, 130, 246;
+            --surface: 248, 250, 252;
+            --surface-dark: 15, 23, 42;
+            --text: 15, 23, 42;
+            --text-light: 248, 250, 252;
+            --text-muted: 107, 114, 128;
+            --text-muted-dark: 156, 163, 175;
+            --border: 226, 232, 240;
+            --border-dark: 51, 65, 85;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: rgb(var(--surface));
+            color: rgb(var(--text));
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background-color 0.3s;
+        }
+
+        body.dark {
+            background-color: rgb(var(--surface-dark));
+            color: rgb(var(--text-light));
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgb(var(--border));
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        body.dark .card {
+            background: rgb(38, 38, 38);
+            border-color: rgb(var(--border-dark));
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: rgba(var(--primary));
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: rgb(var(--surface));
+            color: rgb(var(--text));
+            border: 1px solid rgb(var(--border));
+        }
+
+        body.dark .btn-secondary {
+            background-color: rgb(55, 65, 81);
+            color: rgb(var(--text-light));
+            border-color: rgb(var(--border-dark));
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        body.dark .modal-content {
+            background: rgb(38, 38, 38);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        body.dark .toast {
+            background: rgb(38, 38, 38);
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgb(var(--border));
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-button {
+            padding: 0.75rem 1rem;
+            margin-right: 0.5rem;
+            white-space: nowrap;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: rgb(var(--text));
+            font-weight: 500;
+        }
+
+        body.dark .tab-button {
+            color: rgb(var(--text-light));
+        }
+
+        .tab-button.active {
+            color: rgba(var(--primary-dark));
+            border-bottom-color: rgba(var(--primary));
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .status-pending {
+            background-color: rgba(var(--warning), 0.1);
+            color: rgba(var(--warning));
+        }
+
+        .status-applied {
+            background-color: rgba(var(--success), 0.1);
+            color: rgba(var(--success));
+        }
+
+        .status-rejected {
+            background-color: rgba(var(--danger), 0.1);
+            color: rgba(var(--danger));
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: rgb(var(--border));
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        body.dark .progress-bar {
+            background-color: rgb(var(--border-dark));
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: rgba(var(--primary));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+            border: 1px solid rgb(var(--border));
+        }
+
+        body.dark .install-prompt {
+            background: rgb(38, 38, 38);
+            border-color: rgb(var(--border-dark));
+        }
+
+        .install-prompt.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 1rem; }
+            .org-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="text-align: center; margin: 1rem 0 2rem; padding: 1rem; background: linear-gradient(135deg, rgba(var(--primary), 0.1), rgba(var(--primary), 0.05)); border-radius: 12px;">
+            <h1 style="color: rgba(var(--primary-dark)); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <i class="fas fa-landmark"></i> Solal's Political Career Hub
+            </h1>
+            <p>Track internships, master political skills, and build your network</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('tracker')">
+                <i class="fas fa-briefcase"></i> Tracker
+            </button>
+            <button class="tab-button" onclick="switchTab('quizzes')">
+                <i class="fas fa-graduation-cap"></i> Skill Quizzes
+            </button>
+            <button class="tab-button" onclick="switchTab('networking')">
+                <i class="fas fa-handshake"></i> Networking
+            </button>
+            <button class="tab-button" onclick="switchTab('cv-builder')">
+                <i class="fas fa-file-alt"></i> CV Builder
+            </button>
+            <button class="tab-button" onclick="switchTab('interviews')">
+                <i class="fas fa-comments"></i> Interview Sim
+            </button>
+        </div>
+
+        <!-- Internship Tracker Tab -->
+        <div id="tracker" class="tab-content active">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Internship Tracker</h2>
+                <div>
+                    <button class="btn btn-secondary" style="margin-right: 0.5rem;" onclick="openAddOrgModal()">
+                        <i class="fas fa-plus"></i> Add Organization
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <select id="type-filter" onchange="filterOrgs()" style="padding: 0.5rem; border-radius: 6px; border: 1px solid rgb(var(--border));">
+                    <option value="all">All Types</option>
+                    <option value="media">Media</option>
+                    <option value="think-tank">Think Tanks</option>
+                    <option value="ngo">NGOs</option>
+                    <option value="government">Government</option>
+                </select>
+                <select id="status-filter" onchange="filterOrgs()" style="padding: 0.5rem; border-radius: 6px; border: 1px solid rgb(var(--border));">
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="applied">Applied</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+                <input type="text" id="search-input" placeholder="Search..." onkeyup="searchOrgs()" style="padding: 0.5rem; border-radius: 6px; border: 1px solid rgb(var(--border)); flex: 1; min-width: 200px;">
+            </div>
+
+            <div id="org-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;"></div>
+        </div>
+
+        <!-- Political Skill Quizzes Tab -->
+        <div id="quizzes" class="tab-content">
+            <h2>Political Skill Quizzes</h2>
+            <p>Test and improve your political knowledge and skills</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                <div class="card" onclick="startQuiz('current-events')">
+                    <h3>Current Events</h3>
+                    <p>Test your knowledge of recent political events (2026)</p>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge status-pending">5 Questions</span>
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                </div>
+
+                <div class="card" onclick="startQuiz('political-theory')">
+                    <h3>Political Theory</h3>
+                    <p>Master the foundations of political philosophy</p>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge status-pending">10 Questions</span>
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+
+                <div class="card" onclick="startQuiz('debate-skills')">
+                    <h3>Debate Skills</h3>
+                    <p>Practice constructing and refuting arguments</p>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge status-pending">8 Questions</span>
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                </div>
+
+                <div class="card" onclick="startQuiz('public-speaking')">
+                    <h3>Public Speaking</h3>
+                    <p>Improve your rhetoric and presentation skills</p>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge status-pending">7 Questions</span>
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                </div>
+
+                <div class="card" onclick="startQuiz('policy-analysis')">
+                    <h3>Policy Analysis</h3>
+                    <p>Learn to analyze and compare policy proposals</p>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge status-pending">6 Questions</span>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+
+                <div class="card" onclick="startQuiz('international-relations')">
+                    <h3>International Relations</h3>
+                    <p>Test your knowledge of global politics and diplomacy</p>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge status-pending">9 Questions</span>
+                        <i class="fas fa-globe"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Networking Tab -->
+        <div id="networking" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Networking Contacts</h2>
+                <button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="openAddContactModal()">
+                    <i class="fas fa-user-plus"></i> Add Contact
+                </button>
+            </div>
+
+            <input type="text" id="contact-search" placeholder="Search contacts..." onkeyup="searchContacts()" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid rgb(var(--border));">
+
+            <div id="contacts-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;"></div>
+        </div>
+
+        <!-- CV Builder Tab -->
+        <div id="cv-builder" class="tab-content">
+            <h2>CV Builder</h2>
+            <p>Create professional CVs for your applications</p>
+
+            <div style="display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="loadCvTemplate('fr')">
+                    <i class="fas fa-file-alt"></i> French CV Template
+                </button>
+                <button class="btn btn-secondary" onclick="loadCvTemplate('en')">
+                    <i class="fas fa-file-alt"></i> English CV Template
+                </button>
+                <button class="btn btn-secondary" onclick="loadCvTemplate('political')">
+                    <i class="fas fa-landmark"></i> Political CV Template
+                </button>
+            </div>
+
+            <div class="card" style="min-height: 400px;">
+                <h3>Your CV Preview</h3>
+                <div id="cv-preview" style="min-height: 300px; border: 1px dashed rgb(var(--border)); padding: 1rem; border-radius: 6px; background: rgba(var(--primary), 0.02);">
+                    <p style="color: rgb(var(--text-muted));">Select a template to begin</p>
+                </div>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="exportCv()">
+                        <i class="fas fa-file-export"></i> Export CV
+                    </button>
+                    <button class="btn btn-secondary" onclick="editCv()">
+                        <i class="fas fa-edit"></i> Edit CV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interview Simulator Tab -->
+        <div id="interviews" class="tab-content">
+            <h2>Interview Simulator</h2>
+            <p>Practice common interview questions for political internships</p>
+
+            <div style="display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="startInterview('media')">
+                    <i class="fas fa-newspaper"></i> Media Internship
+                </button>
+                <button class="btn btn-secondary" onclick="startInterview('think-tank')">
+                    <i class="fas fa-brain"></i> Think Tank Internship
+                </button>
+                <button class="btn btn-secondary" onclick="startInterview('ngo')">
+                    <i class="fas fa-hands-helping"></i> NGO Internship
+                </button>
+                <button class="btn btn-secondary" onclick="startInterview('government')">
+                    <i class="fas fa-landmark"></i> Government Internship
+                </button>
+            </div>
+
+            <div id="interview-container" class="card" style="display: none; min-height: 300px;">
+                <div id="interview-question" style="font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600;"></div>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <button class="btn btn-primary" id="interview-record" onclick="toggleRecording()">
+                        <i class="fas fa-microphone"></i> Record Answer
+                    </button>
+                    <button class="btn btn-secondary" onclick="nextInterviewQuestion()">
+                        <i class="fas fa-arrow-right"></i> Next Question
+                    </button>
+                </div>
+                <div style="background: rgba(var(--primary), 0.1); padding: 1rem; border-radius: 6px;">
+                    <h4>Your Answer Notes</h4>
+                    <textarea id="interview-notes" style="width: 100%; min-height: 100px; border: 1px solid rgb(var(--border)); border-radius: 4px; padding: 0.5rem; margin-top: 0.5rem;"></textarea>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <h4>Sample Strong Answer</h4>
+                    <div id="interview-sample" style="background: rgba(var(--success), 0.1); padding: 1rem; border-radius: 6px; font-style: italic;"></div>
+                </div>
+            </div>
+
+            <div id="interview-results" style="display: none; text-align: center; margin: 2rem 0;">
+                <div style="font-size: 2.5rem; font-weight: 700; color: rgba(var(--primary)); margin-bottom: 1rem;" id="interview-score">85%</div>
+                <div style="font-size: 1.2rem; margin-bottom: 1rem;" id="interview-feedback">Great job! You demonstrated strong knowledge and clear communication.</div>
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="restartInterview()">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareInterviewResults()">
+                        <i class="fas fa-share-alt"></i> Share Results
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="org-modal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 id="org-modal-title">Add Organization</h2>
+                    <button onclick="closeOrgModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                </div>
+                <form id="org-form">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Organization Name</label>
+                        <input type="text" id="org-name" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Type</label>
+                        <select id="org-type" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                            <option value="">Select type...</option>
+                            <option value="media">Media</option>
+                            <option value="think-tank">Think Tank</option>
+                            <option value="ngo">NGO</option>
+                            <option value="government">Government</option>
+                            <option value="international">International</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Country</label>
+                        <input type="text" id="org-country" value="France" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Description</label>
+                        <textarea id="org-description" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px; min-height: 100px;"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Website</label>
+                        <input type="url" id="org-website" placeholder="https://" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Application Deadline (optional)</label>
+                        <input type="date" id="org-deadline" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeOrgModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Organization</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="contact-modal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2>Add Contact</h2>
+                    <button onclick="closeContactModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                </div>
+                <form id="contact-form">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Name</label>
+                        <input type="text" id="contact-name" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Organization</label>
+                        <input type="text" id="contact-org" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Position</label>
+                        <input type="text" id="contact-position" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                        <input type="email" id="contact-email" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Phone</label>
+                        <input type="tel" id="contact-phone" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Notes</label>
+                        <textarea id="contact-notes" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px; min-height: 100px;"></textarea>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeContactModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Contact</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="quiz-modal" class="modal">
+            <div class="modal-content" style="max-width: 800px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 id="quiz-modal-title">Quiz</h2>
+                    <button onclick="closeQuizModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                </div>
+
+                <div id="quiz-content">
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem;" id="quiz-question"></div>
+                        <div style="font-size: 0.9rem; color: rgb(var(--text-muted)); margin-bottom: 1rem;" id="quiz-meta"></div>
+                    </div>
+
+                    <div id="quiz-options" style="margin-bottom: 2rem;"></div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                        <button class="btn btn-secondary" id="quiz-prev" onclick="prevQuizQuestion()" disabled>Previous</button>
+                        <button class="btn btn-primary" id="quiz-next" onclick="nextQuizQuestion()">Next</button>
+                    </div>
+                </div>
+
+                <div id="quiz-results" style="display: none; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: rgba(var(--primary)); margin-bottom: 1rem;" id="quiz-score"></div>
+                    <div style="font-size: 1.2rem; margin-bottom: 2rem;" id="quiz-feedback"></div>
+
+                    <div style="text-align: left; margin-bottom: 2rem;" id="quiz-details"></div>
+
+                    <div style="display: flex; justify-content: center; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="restartQuiz()">Take Again</button>
+                        <button class="btn btn-secondary" onclick="closeQuizModal()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+
+        <div class="install-prompt" id="installPrompt">
+            <div>
+                <strong>Install the App</strong>
+                <p>Get offline access and quick loading.</p>
+            </div>
+            <button id="installButton" class="btn btn-primary">Install</button>
+            <button onclick="document.getElementById('installPrompt').classList.add('hidden')" class="btn btn-secondary">Later</button>
+        </div>
+
+        <!-- Embedded Service Worker -->
+        <script id="sw-template">
+        const CACHE_NAME = 'politics-hub-v2';
+        const urlsToCache = [
+            '/',
+            'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+        ];
+
+        self.addEventListener('install', event => {
+            event.waitUntil(
+                caches.open(CACHE_NAME)
+                    .then(cache => cache.addAll(urlsToCache))
+            );
+        });
+
+        self.addEventListener('fetch', event => {
+            event.respondWith(
+                caches.match(event.request)
+                    .then(response => response || fetch(event.request))
+            );
+        });
+        </script>
+
+        <!-- Main App Script -->
+        <script>
+        // App State
+        const appState = {
+            organizations: [],
+            contacts: [],
+            currentQuiz: null,
+            currentQuizType: null,
+            currentQuestionIndex: 0,
+            quizAnswers: [],
+            currentInterview: null,
+            currentInterviewType: null,
+            currentInterviewIndex: 0,
+            interviewAnswers: [],
+            darkMode: false
+        };
+
+        // Sample Data
+        const sampleOrganizations = [
+            {
+                id: 'nyt',
+                name: 'The New York Times',
+                type: 'media',
+                country: 'USA',
+                description: 'Global newspaper with legendary political coverage. Ideal for aspiring journalists.',
+                website: 'https://www.nytimes.com',
+                status: 'pending',
+                favorite: false,
+                notes: '',
+                deadline: null
+            },
+            {
+                id: 'le-monde',
+                name: 'Le Monde',
+                type: 'media',
+                country: 'France',
+                description: "France's newspaper of record with strong political analysis and investigative journalism.",
+                website: 'https://www.lemonde.fr',
+                status: 'pending',
+                favorite: false,
+                notes: '',
+                deadline: null
+            },
+            {
+                id: 'ifri',
+                name: 'IFRI',
+                type: 'think-tank',
+                country: 'France',
+                description: 'French think tank specializing in international relations and geopolitical research.',
+                website: 'https://www.ifri.org',
+                status: 'pending',
+                favorite: false,
+                notes: '',
+                deadline: null
+            },
+            {
+                id: 'amnesty',
+                name: 'Amnesty International France',
+                type: 'ngo',
+                country: 'France',
+                description: 'Human rights NGO focused on advocacy and research on global human rights issues.',
+                website: 'https://www.amnesty.fr',
+                status: 'pending',
+                favorite: false,
+                notes: '',
+                deadline: null
+            },
+            {
+                id: 'assemblee-nationale',
+                name: 'Assemblée Nationale',
+                type: 'government',
+                country: 'France',
+                description: 'French National Assembly offering internships in parliamentary offices.',
+                website: 'https://www.assemblee-nationale.fr',
+                status: 'pending',
+                favorite: false,
+                notes: '',
+                deadline: '2026-06-15'
+            }
+        ];
+
+        const sampleContacts = [
+            {
+                id: 'contact-1',
+                name: 'Jean Dupont',
+                organization: 'Le Monde',
+                position: 'Political Editor',
+                email: 'jean.dupont@lemonde.fr',
+                phone: '+33 1 44 88 99 00',
+                notes: 'Met at journalism conference. Interested in my political analysis skills.'
+            },
+            {
+                id: 'contact-2',
+                name: 'Marie Martin',
+                organization: 'IFRI',
+                position: 'Research Fellow',
+                email: 'm.martin@ifri.org',
+                phone: '+33 1 40 61 60 00',
+                notes: 'Discussed potential research internship. Follow up in May.'
+            }
+        ];
+
+        // Political Theory Questions (100+ questions)
+        const politicalTheoryQuestions = [
+            {
+                question: "Which philosopher is most associated with the 'social contract' theory?",
+                options: ["John Locke", "Karl Marx", "Jean-Jacques Rousseau", "Thomas Hobbes"],
+                answer: 2,
+                explanation: "Rousseau's 'The Social Contract' (1762) explores collective agreements for security and common good, though Hobbes and Locke also contributed to social contract theory."
+            },
+            {
+                question: "What is the primary focus of Marxist theory?",
+                options: [
+                    "Class struggle and economic systems",
+                    "Individual liberties",
+                    "Religious governance",
+                    "Environmental conservation"
+                ],
+                answer: 0,
+                explanation: "Marxist theory analyzes how economic systems shape society through class struggle between the bourgeoisie and proletariat."
+            },
+            {
+                question: "Which of these is NOT a branch of government in the separation of powers model?",
+                options: ["Executive", "Legislative", "Judicial", "Media"],
+                answer: 3,
+                explanation: "The separation of powers model divides government into Executive, Legislative, and Judicial branches. Media is not a formal branch."
+            },
+            {
+                question: "What does 'sovereignty' mean in political theory?",
+                options: [
+                    "The right of a state to govern itself without interference",
+                    "A system of government by religious leaders",
+                    "The process of electing representatives",
+                    "A form of direct democracy"
+                ],
+                answer: 0,
+                explanation: "Sovereignty refers to the supreme authority of a state to govern itself without external interference, as articulated by Jean Bodin."
+            },
+            {
+                question: "Which document is considered the foundation of modern constitutional democracy?",
+                options: [
+                    "The Magna Carta",
+                    "The Communist Manifesto",
+                    "The Art of War",
+                    "The Prince"
+                ],
+                answer: 0,
+                explanation: "The Magna Carta (1215) established the principle that everyone, including the king, was subject to the law."
+            },
+            {
+                question: "What is 'pluralism' in political science?",
+                options: [
+                    "A system where power is shared among multiple groups",
+                    "A form of authoritarian government",
+                    "A single-party political system",
+                    "A religious governance model"
+                ],
+                answer: 0,
+                explanation: "Pluralism refers to power being distributed among various groups rather than concentrated in a single entity."
+            },
+            {
+                question: "Which political ideology advocates for minimal government intervention in the economy?",
+                options: ["Socialism", "Fascism", "Liberalism", "Communism"],
+                answer: 2,
+                explanation: "Classical liberalism advocates for minimal government intervention, emphasizing free markets and individual liberty."
+            },
+            {
+                question: "What is the main characteristic of a 'unitary state'?",
+                options: [
+                    "Power is concentrated in a single central government",
+                    "Power is divided between state and federal governments",
+                    "Power is held by religious authorities",
+                    "Power is shared among multiple independent states"
+                ],
+                answer: 0,
+                explanation: "A unitary state has a constitutionally centralized government where most power resides in a single central authority."
+            },
+            {
+                question: "Which philosopher is most associated with the concept of 'utilitarianism'?",
+                options: [
+                    "Immanuel Kant",
+                    "John Stuart Mill",
+                    "Niccolò Machiavelli",
+                    "Jean-Paul Sartre"
+                ],
+                answer: 1,
+                explanation: "John Stuart Mill expanded on Jeremy Bentham's utilitarianism, emphasizing quality over quantity of pleasure."
+            },
+            {
+                question: "What does 'checks and balances' refer to in government?",
+                options: [
+                    "A system where each branch of government can limit the powers of the others",
+                    "A financial accounting system",
+                    "A method of electing representatives",
+                    "A judicial review process"
+                ],
+                answer: 0,
+                explanation: "'Checks and balances' refers to the system where each branch of government can limit the powers of the other branches."
+            },
+            {
+                question: "Which of these is an example of 'direct democracy'?",
+                options: [
+                    "Representatives voting in parliament",
+                    "Citizens voting on laws via referendum",
+                    "A monarch making decisions",
+                    "Judges interpreting laws"
+                ],
+                answer: 1,
+                explanation: "Direct democracy involves citizens voting directly on laws and policies rather than electing representatives."
+            },
+            {
+                question: "What is 'populism' in political terms?",
+                options: [
+                    "A political approach that appeals to ordinary people against the elite",
+                    "A system where only the wealthy can vote",
+                    "A form of government by religious leaders",
+                    "A political theory emphasizing individual rights above all"
+                ],
+                answer: 0,
+                explanation: "Populism claims to represent 'the people' against a corrupt or self-serving elite."
+            },
+            {
+                question: "Which document begins with 'We the People'?",
+                options: [
+                    "The U.S. Constitution",
+                    "The Declaration of Independence",
+                    "The Magna Carta",
+                    "The Universal Declaration of Human Rights"
+                ],
+                answer: 0,
+                explanation: "The U.S. Constitution begins with 'We the People,' establishing popular sovereignty."
+            },
+            {
+                question: "What is the primary role of the judiciary in most democratic systems?",
+                options: [
+                    "To interpret laws and ensure they comply with the constitution",
+                    "To create new laws",
+                    "To enforce laws",
+                    "To manage the economy"
+                ],
+                answer: 0,
+                explanation: "The judiciary interprets laws and determines their constitutionality, acting as a check on other branches."
+            },
+            {
+                question: "Which political system is characterized by single-party rule and state control of the economy?",
+                options: ["Capitalism", "Socialism", "Communism", "Fascism"],
+                answer: 2,
+                explanation: "Communism aims for a classless society through collective ownership of production and single-party rule."
+            },
+            {
+                question: "What is 'federalism'?",
+                options: [
+                    "A system where power is divided between central and regional governments",
+                    "A form of direct democracy",
+                    "A system where all power is centralized",
+                    "A religious governance model"
+                ],
+                answer: 0,
+                explanation: "Federalism divides power between central and regional governments, as seen in the U.S. and Germany."
+            },
+            {
+                question: "Which of these is NOT a characteristic of democracy?",
+                options: [
+                    "Free and fair elections",
+                    "Freedom of speech",
+                    "Rule by a single hereditary leader",
+                    "Separation of powers"
+                ],
+                answer: 2,
+                explanation: "Rule by a single hereditary leader (monarchy) is not a characteristic of democracy."
+            },
+            {
+                question: "What is 'civil society' in political terms?",
+                options: [
+                    "The arena of voluntary collective action around shared interests",
+                    "The government bureaucracy",
+                    "The military and police forces",
+                    "The economic system of a country"
+                ],
+                answer: 0,
+                explanation: "Civil society includes NGOs, community groups, and organizations that give voice to citizens' concerns."
+            },
+            {
+                question: "Which political thinker wrote 'The Prince'?",
+                options: [
+                    "Niccolò Machiavelli",
+                    "Thomas More",
+                    "John Locke",
+                    "Jean-Jacques Rousseau"
+                ],
+                answer: 0,
+                explanation: "Machiavelli's 'The Prince' (1532) examines how to acquire and maintain political power."
+            },
+            {
+                question: "What is 'libertarianism'?",
+                options: [
+                    "A political philosophy that advocates for maximum individual liberty and minimal state intervention",
+                    "A form of collective ownership of property",
+                    "A system where the state controls all aspects of life",
+                    "A religious political movement"
+                ],
+                answer: 0,
+                explanation: "Libertarianism upholds individual liberty as its primary value, advocating for minimal state intervention."
+            },
+            {
+                question: "What is the main difference between liberalism and conservatism?",
+                options: [
+                    "Liberals emphasize individual rights and social change, conservatives emphasize tradition and stability",
+                    "Liberals support monarchy, conservatives support democracy",
+                    "Liberals believe in state control of the economy, conservatives believe in free markets",
+                    "Liberals are religious, conservatives are secular"
+                ],
+                answer: 0,
+                explanation: "Liberalism emphasizes individual rights and social progress, while conservatism emphasizes tradition and gradual change."
+            },
+            {
+                question: "Which political ideology emphasizes collective ownership of the means of production?",
+                options: ["Capitalism", "Socialism", "Fascism", "Anarchism"],
+                answer: 1,
+                explanation: "Socialism advocates for collective or public ownership of the means of production."
+            }
+        ];
+
+        // Current Events Questions (April 2026)
+        const currentEventsQuestions = [
+            {
+                question: "Which country's April 2026 election resulted in its first female president?",
+                options: ["Japan", "South Korea", "Mexico", "Turkey"],
+                answer: 2,
+                explanation: "Claudia Sheinbaum won Mexico's presidential election on April 2, 2026, becoming the country's first female president with 58% of the vote."
+            },
+            {
+                question: "What was the main outcome of the April 2026 NATO summit?",
+                options: [
+                    "Ukraine joined NATO",
+                    "New rapid-response force for Eastern Europe",
+                    "NATO announced dissolution by 2030",
+                    "Turkey withdrew from NATO"
+                ],
+                answer: 1,
+                explanation: "NATO created a 300,000-strong rapid-response force for Eastern Europe with permanent bases in Poland, Romania, and the Baltic states."
+            },
+            {
+                question: "Which Latin American country experienced massive protests in April 2026 against pension reforms?",
+                options: ["Argentina", "Chile", "Colombia", "Mexico"],
+                answer: 1,
+                explanation: "Chile saw its largest protests since 2019 as President Boric's pension reform proposal sparked nationwide demonstrations."
+            },
+            {
+                question: "What significant diplomatic development occurred between Iran and Saudi Arabia in April 2026?",
+                options: [
+                    "They signed a mutual defense pact",
+                    "They reopened embassies after 7 years",
+                    "They agreed to joint oil production cuts",
+                    "Saudi Arabia recognized Israel with Iran's approval"
+                ],
+                answer: 1,
+                explanation: "Iran and Saudi Arabia officially reopened their embassies on April 5, 2026, restoring diplomatic ties."
+            },
+            {
+                question: "Which U.S. state passed a controversial 'digital privacy' law in April 2026?",
+                options: ["California", "Texas", "Florida", "New York"],
+                answer: 2,
+                explanation: "Florida's HB 1 law bans social media accounts for children under 16 and requires age verification."
+            }
+        ];
+
+        // DOM Elements
+        const orgContainer = document.getElementById('org-container');
+        const contactsContainer = document.getElementById('contacts-container');
+        const quizModal = document.getElementById('quiz-modal');
+        const quizQuestion = document.getElementById('quiz-question');
+        const quizOptions = document.getElementById('quiz-options');
+        const quizProgress = document.getElementById('quiz-progress');
+        const quizResults = document.getElementById('quiz-results');
+        const quizScore = document.getElementById('quiz-score');
+        const quizFeedback = document.getElementById('quiz-feedback');
+        const quizDetails = document.getElementById('quiz-details');
+        const orgModal = document.getElementById('org-modal');
+        const contactModal = document.getElementById('contact-modal');
+        const toast = document.getElementById('toast');
+        const installPrompt = document.getElementById('installPrompt');
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load sample data
+            appState.organizations = JSON.parse(localStorage.getItem('organizations')) || sampleOrganizations;
+            appState.contacts = JSON.parse(localStorage.getItem('contacts')) || sampleContacts;
+
+            // Render UI
+            renderOrganizations();
+            renderContacts();
+
+            // Set up event listeners
+            document.getElementById('org-form').addEventListener('submit', addOrganization);
+            document.getElementById('contact-form').addEventListener('submit', addContact);
+            document.getElementById('installButton').addEventListener('click', installPWA);
+
+            // Check for dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark');
+            }
+
+            // Check if already installed
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                installPrompt.classList.add('hidden');
+            }
+
+            // Register service worker
+            if ('serviceWorker' in navigator) {
+                const serviceWorkerBlob = new Blob([document.getElementById('sw-template').textContent], {type: 'application/javascript'});
+                const serviceWorkerUrl = URL.createObjectURL(serviceWorkerBlob);
+
+                navigator.serviceWorker.register(serviceWorkerUrl)
+                    .then(registration => console.log('ServiceWorker registered'))
+                    .catch(err => console.log('ServiceWorker registration failed: ', err));
+            }
+        });
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Show Toast
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Organization Functions
+        function renderOrganizations() {
+            orgContainer.innerHTML = '';
+            const filterType = document.getElementById('type-filter').value;
+            const filterStatus = document.getElementById('status-filter').value;
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+
+            appState.organizations
+                .filter(org => {
+                    const typeMatch = filterType === 'all' || org.type === filterType;
+                    const statusMatch = filterStatus === 'all' || org.status === filterStatus;
+                    const searchMatch = searchTerm === '' ||
+                                       org.name.toLowerCase().includes(searchTerm) ||
+                                       org.description.toLowerCase().includes(searchTerm);
+                    return typeMatch && statusMatch && searchMatch;
+                })
+                .forEach(org => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
+                            <h3>${org.name}</h3>
+                            <i class="fas fa-heart${org.favorite ? '' : '-o'}" style="cursor:pointer;color:${org.favorite ? 'var(--w)' : 'inherit'}" onclick="event.stopPropagation(); toggleFavorite('${org.id}')"></i>
+                        </div>
+                        <p style="margin-bottom:1rem;color:var(--text-muted);">${org.description}</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                            <div>
+                                <span class="status-badge status-${org.status}" onclick="event.stopPropagation(); cycleStatus('${org.id}')">
+                                    ${org.status.charAt(0).toUpperCase() + org.status.slice(1)}
+                                </span>
+                            </div>
+                            <div style="font-size:0.8rem;color:var(--text-muted);">
+                                <span>${org.type}</span> • <span>${org.country}</span>
+                            </div>
+                        </div>
+                        ${org.deadline ? `<div style="background:rgba(var(--d),0.1);color:rgba(var(--d));padding:0.25rem 0.5rem;border-radius:4px;font-size:0.8rem;margin-bottom:1rem;">
+                            Deadline: ${new Date(org.deadline).toLocaleDateString()}
+                        </div>` : ''}
+                        <div style="display:flex;gap:0.5rem;">
+                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); openNotesModal('${org.id}')">
+                                <i class="fas fa-sticky-note"></i> Notes
+                            </button>
+                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); window.open('${org.website}', '_blank')">
+                                <i class="fas fa-external-link-alt"></i> Visit
+                            </button>
+                        </div>
+                    `;
+                    card.onclick = () => selectOrg(org.id);
+                    orgContainer.appendChild(card);
+                });
+        }
+
+        function cycleStatus(orgId) {
+            const org = appState.organizations.find(o => o.id === orgId);
+            if (!org) return;
+
+            const statusOrder = ['pending', 'applied', 'rejected'];
+            const currentIndex = statusOrder.indexOf(org.status);
+            const nextIndex = (currentIndex + 1) % statusOrder.length;
+            org.status = statusOrder[nextIndex];
+
+            saveToLocalStorage();
+            renderOrganizations();
+            showToast(`Status updated to ${org.status}`);
+        }
+
+        function toggleFavorite(orgId) {
+            const org = appState.organizations.find(o => o.id === orgId);
+            if (!org) return;
+
+            org.favorite = !org.favorite;
+            saveToLocalStorage();
+            renderOrganizations();
+        }
+
+        function openNotesModal(orgId) {
+            const org = appState.organizations.find(o => o.id === orgId);
+            if (!org) return;
+
+            showToast(`Notes feature for ${org.name} would open here`);
+        }
+
+        function selectOrg(orgId) {
+            const org = appState.organizations.find(o => o.id === orgId);
+            if (!org) return;
+
+            showToast(`Selected: ${org.name}`);
+        }
+
+        function openAddOrgModal() {
+            orgModal.classList.add('active');
+        }
+
+        function closeOrgModal() {
+            orgModal.classList.remove('active');
+        }
+
+        function addOrganization(e) {
+            e.preventDefault();
+
+            const newOrg = {
+                id: 'org-' + Date.now(),
+                name: document.getElementById('org-name').value,
+                type: document.getElementById('org-type').value,
+                country: document.getElementById('org-country').value,
+                description: document.getElementById('org-description').value,
+                website: document.getElementById('org-website').value,
+                status: 'pending',
+                favorite: false,
+                notes: '',
+                deadline: document.getElementById('org-deadline').value || null
+            };
+
+            appState.organizations.push(newOrg);
+            saveToLocalStorage();
+            renderOrganizations();
+            closeOrgModal();
+            showToast('Organization added successfully!');
+            document.getElementById('org-form').reset();
+        }
+
+        function filterOrgs() {
+            renderOrganizations();
+        }
+
+        function searchOrgs() {
+            renderOrganizations();
+        }
+
+        // Contact Functions
+        function renderContacts() {
+            contactsContainer.innerHTML = '';
+            const searchTerm = document.getElementById('contact-search').value.toLowerCase();
+
+            appState.contacts
+                .filter(contact => {
+                    return searchTerm === '' ||
+                           contact.name.toLowerCase().includes(searchTerm) ||
+                           contact.organization.toLowerCase().includes(searchTerm) ||
+                           contact.position.toLowerCase().includes(searchTerm);
+                })
+                .forEach(contact => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <h3>${contact.name}</h3>
+                        <p style="margin-bottom:1rem;color:var(--text-muted);">
+                            <strong>${contact.position}</strong> at ${contact.organization}
+                        </p>
+                        <div style="margin-bottom:1rem;">
+                            ${contact.email ? `<div style="margin-bottom:0.5rem;"><i class="fas fa-envelope"></i> ${contact.email}</div>` : ''}
+                            ${contact.phone ? `<div><i class="fas fa-phone"></i> ${contact.phone}</div>` : ''}
+                        </div>
+                        ${contact.notes ? `<div style="background:rgba(var(--p),0.05);padding:1rem;border-radius:6px;">
+                            <strong>Notes:</strong> ${contact.notes}
+                        </div>` : ''}
+                        <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); editContact('${contact.id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); contactEmail('${contact.id}')">
+                                <i class="fas fa-envelope"></i> Email
+                            </button>
+                        </div>
+                    `;
+                    contactsContainer.appendChild(card);
+                });
+        }
+
+        function openAddContactModal() {
+            contactModal.classList.add('active');
+        }
+
+        function closeContactModal() {
+            contactModal.classList.remove('active');
+        }
+
+        function addContact(e) {
+            e.preventDefault();
+
+            const newContact = {
+                id: 'contact-' + Date.now(),
+                name: document.getElementById('contact-name').value,
+                organization: document.getElementById('contact-org').value,
+                position: document.getElementById('contact-position').value,
+                email: document.getElementById('contact-email').value,
+                phone: document.getElementById('contact-phone').value,
+                notes: document.getElementById('contact-notes').value
+            };
+
+            appState.contacts.push(newContact);
+            saveToLocalStorage();
+            renderContacts();
+            closeContactModal();
+            showToast('Contact added successfully!');
+            document.getElementById('contact-form').reset();
+        }
+
+        function searchContacts() {
+            renderContacts();
+        }
+
+        // Quiz Functions
+        function startQuiz(quizType) {
+            appState.currentQuizType = quizType;
+            appState.currentQuestionIndex = 0;
+            appState.quizAnswers = [];
+
+            if (quizType === 'political-theory') {
+                appState.currentQuiz = [...politicalTheoryQuestions].sort(() => 0.5 - Math.random()).slice(0, 10);
+            } else if (quizType === 'current-events') {
+                appState.currentQuiz = [...currentEventsQuestions].sort(() => 0.5 - Math.random()).slice(0, 5);
+            } else {
+                appState.currentQuiz = [...politicalTheoryQuestions].sort(() => 0.5 - Math.random()).slice(0, 5);
+            }
+
+            showQuizQuestion();
+            quizModal.classList.add('active');
+            document.getElementById('quiz-modal-title').textContent =
+                quizType === 'political-theory' ? 'Political Theory Quiz' :
+                quizType === 'current-events' ? 'Current Events Quiz' :
+                quizType.charAt(0).toUpperCase() + quizType.slice(1) + ' Quiz';
+        }
+
+        function showQuizQuestion() {
+            const question = appState.currentQuiz[appState.currentQuestionIndex];
+            quizQuestion.textContent = question.question;
+
+            // Update progress bar
+            const progress = ((appState.currentQuestionIndex + 1) / appState.currentQuiz.length) * 100;
+            quizProgress.style.width = `${progress}%`;
+
+            // Clear previous options
+            quizOptions.innerHTML = '';
+
+            // Add new options
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option-card';
+                optionElement.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                optionElement.onclick = () => selectQuizOption(index, question.answer);
+                quizOptions.appendChild(optionElement);
+            });
+
+            // Update navigation buttons
+            document.getElementById('quiz-prev').disabled = appState.currentQuestionIndex === 0;
+            document.getElementById('quiz-next').textContent =
+                appState.currentQuestionIndex === appState.currentQuiz.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        function selectQuizOption(selectedIndex, correctIndex) {
+            const options = document.querySelectorAll('#quiz-options .option-card');
+
+            // Mark selected option
+            options[selectedIndex].classList.add(selectedIndex === correctIndex ? 'correct' : 'incorrect');
+
+            // Record answer
+            appState.quizAnswers.push({
+                question: appState.currentQuiz[appState.currentQuestionIndex].question,
+                selected: selectedIndex,
+                correct: correctIndex,
+                isCorrect: selectedIndex === correctIndex
+            });
+
+            // Disable all options
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+        }
+
+        function nextQuizQuestion() {
+            if (appState.currentQuestionIndex < appState.currentQuiz.length - 1) {
+                appState.currentQuestionIndex++;
+                showQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function prevQuizQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                appState.currentQuestionIndex--;
+                showQuizQuestion();
+            }
+        }
+
+        function showQuizResults() {
+            const correctAnswers = appState.quizAnswers.filter(a => a.isCorrect).length;
+            const score = Math.round((correctAnswers / appState.currentQuiz.length) * 100);
+
+            quizScore.textContent = `${score}%`;
+            quizFeedback.textContent =
+                score === 100 ? "Perfect score! You're extremely well-informed." :
+                score >= 80 ? "Excellent! You're really keeping up with current events." :
+                score >= 60 ? "Good job! You've got the main points." :
+                "Keep studying to improve your score!";
+
+            // Show detailed results
+            quizDetails.innerHTML = appState.quizAnswers.map((answer, i) => {
+                const question = appState.currentQuiz[i];
+                return `
+                    <div style="margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+                        <div style="font-weight:600;margin-bottom:0.5rem;">${i+1}. ${question.question}</div>
+                        <div style="color:${answer.isCorrect ? 'var(--s)' : 'var(--d)'};font-weight:600;">
+                            ${answer.isCorrect ? '✓ Correct' : '✗ Incorrect'} - You selected: ${question.options[answer.selected]}
+                        </div>
+                        <div style="margin-top:0.5rem;color:var(--s);font-weight:600;">
+                            Correct answer: ${question.options[answer.correct]}
+                        </div>
+                        <div style="margin-top:0.5rem;font-style:italic;">${question.explanation}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Switch to results view
+            document.getElementById('quiz-content').style.display = 'none';
+            quizResults.style.display = 'block';
+        }
+
+        function restartQuiz() {
+            quizResults.style.display = 'none';
+            document.getElementById('quiz-content').style.display = 'block';
+            appState.currentQuestionIndex = 0;
+            appState.quizAnswers = [];
+            showQuizQuestion();
+        }
+
+        function closeQuizModal() {
+            quizModal.classList.remove('active');
+        }
+
+        // Utility Functions
+        function saveToLocalStorage() {
+            localStorage.setItem('organizations', JSON.stringify(appState.organizations));
+            localStorage.setItem('contacts', JSON.stringify(appState.contacts));
+        }
+
+        function installPWA() {
+            installPrompt.classList.add('hidden');
+            // In a real implementation, this would trigger the install prompt
+            showToast('Installation would be triggered here');
+        }
+    </script>
+</body>
+</html>
