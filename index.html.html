@@ -1,1447 +1,925 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#3b82f6">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Solal's Ultimate Political Career Development Platform - 30+ features for aspiring politicians and interns">
-    <title>Solal's Political Career Hub</title>
-
-    <!-- Embedded Manifest -->
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22Solal%27s%20Political%20Career%20Hub%22%2C%22short_name%22%3A%22PoliticsHub%22%2C%22start_url%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8f9fa%22%2C%22theme_color%22%3A%22%233b82f6%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAC0VA7JAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA%2FwD%2FAP%2BgvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4QkUEQ8XgZx5lAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAHGlET1QAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
-    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAC0VA7JAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4QkUEQ8XgZx5lAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAHGlET1QAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAABJRU5ErkJggg==">
-    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAC0VA7JAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4QkUEQ8XgZx5lAAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAAHGlET1QAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQAAAABJRU5ErkJggg==">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --primary: 59, 130, 246;
-            --primary-light: 147, 197, 253;
-            --primary-dark: 37, 99, 235;
-            --success: 34, 197, 94;
-            --warning: 251, 191, 36;
-            --danger: 239, 68, 68;
-            --info: 59, 130, 246;
-            --surface: 248, 250, 252;
-            --surface-dark: 15, 23, 42;
-            --text: 15, 23, 42;
-            --text-light: 248, 250, 252;
-            --text-muted: 107, 114, 128;
-            --text-muted-dark: 156, 163, 175;
-            --border: 226, 232, 240;
-            --border-dark: 51, 65, 85;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background-color: rgb(var(--surface));
-            color: rgb(var(--text));
-            line-height: 1.6;
-            min-height: 100vh;
-            transition: background-color 0.3s;
-        }
-
-        body.dark {
-            background-color: rgb(var(--surface-dark));
-            color: rgb(var(--text-light));
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgb(var(--border));
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        body.dark .card {
-            background: rgb(38, 38, 38);
-            border-color: rgb(var(--border-dark));
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn {
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: all 0.2s;
-        }
-
-        .btn-primary {
-            background-color: rgba(var(--primary));
-            color: white;
-        }
-
-        .btn-secondary {
-            background-color: rgb(var(--surface));
-            color: rgb(var(--text));
-            border: 1px solid rgb(var(--border));
-        }
-
-        body.dark .btn-secondary {
-            background-color: rgb(55, 65, 81);
-            color: rgb(var(--text-light));
-            border-color: rgb(var(--border-dark));
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        body.dark .modal-content {
-            background: rgb(38, 38, 38);
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: white;
-            padding: 1rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            display: none;
-            z-index: 1000;
-            max-width: 300px;
-        }
-
-        body.dark .toast {
-            background: rgb(38, 38, 38);
-        }
-
-        .toast.active {
-            display: block;
-        }
-
-        .tabs {
-            display: flex;
-            overflow-x: auto;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid rgb(var(--border));
-            padding-bottom: 0.5rem;
-        }
-
-        .tab-button {
-            padding: 0.75rem 1rem;
-            margin-right: 0.5rem;
-            white-space: nowrap;
-            border: none;
-            background: none;
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            color: rgb(var(--text));
-            font-weight: 500;
-        }
-
-        body.dark .tab-button {
-            color: rgb(var(--text-light));
-        }
-
-        .tab-button.active {
-            color: rgba(var(--primary-dark));
-            border-bottom-color: rgba(var(--primary));
-            font-weight: 600;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.3s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .status-pending {
-            background-color: rgba(var(--warning), 0.1);
-            color: rgba(var(--warning));
-        }
-
-        .status-applied {
-            background-color: rgba(var(--success), 0.1);
-            color: rgba(var(--success));
-        }
-
-        .status-rejected {
-            background-color: rgba(var(--danger), 0.1);
-            color: rgba(var(--danger));
-        }
-
-        .progress-bar {
-            height: 6px;
-            background-color: rgb(var(--border));
-            border-radius: 3px;
-            margin: 1rem 0;
-            overflow: hidden;
-        }
-
-        body.dark .progress-bar {
-            background-color: rgb(var(--border-dark));
-        }
-
-        .progress-fill {
-            height: 100%;
-            background-color: rgba(var(--primary));
-            width: 0%;
-            transition: width 0.3s;
-        }
-
-        .install-prompt {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            background: white;
-            padding: 1rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 999;
-            border: 1px solid rgb(var(--border));
-        }
-
-        body.dark .install-prompt {
-            background: rgb(38, 38, 38);
-            border-color: rgb(var(--border-dark));
-        }
-
-        .install-prompt.hidden {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .card { padding: 1rem; }
-            .org-actions { flex-direction: column; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Solal's Political Career Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--gold:#c9a84c;--gold-light:#e8d28a;--gold-dim:rgba(201,168,76,.15);--gold-border:rgba(201,168,76,.3);--sage:#4a7c59;--danger:#c0392b;--warning:#c9a84c;--card:#1a1a1a;--border:#2a2a2a;--surface:#111;--text:#e8e0d0;--dim:#8a8070;--muted:#5a5550;--r:4px;--rl:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--surface);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:14px;line-height:1.6;min-height:100vh}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+h2{font-size:1.4rem}h3{font-size:1.05rem}p{color:var(--dim)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 80px}
+header{padding:32px 24px 20px;max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--border);position:relative;margin-bottom:28px}
+header::after{content:'';position:absolute;bottom:-1px;left:24px;right:24px;height:1px;background:linear-gradient(90deg,var(--gold),transparent 70%)}
+.hl span{color:var(--gold);font-style:italic}
+.hl p{font-size:.78rem;color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.ha{display:flex;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:16px 20px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.sc:hover::before{transform:scaleX(1)}
+.sn{font-family:'DM Serif Display',Georgia,serif;font-size:2rem;color:var(--gold);display:block;line-height:1}
+.sl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-top:4px}
+nav{display:flex;gap:2px;margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nb{padding:8px 14px;border:none;background:none;cursor:pointer;border-radius:var(--r);color:var(--dim);font-family:'DM Sans',system-ui,sans-serif;font-size:.78rem;font-weight:500;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:6px}
+.nb:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nb.active{background:var(--gold);color:#0d0d0d;font-weight:600}
+.tab{display:none;animation:fi .25s ease}
+.tab.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.st{color:var(--text)}
+.btn{padding:8px 16px;border-radius:var(--r);font-family:'DM Sans',system-ui,sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .2s;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.bg{background:var(--gold);color:#0d0d0d;border-color:var(--gold)}.bg:hover{background:var(--gold-light)}
+.bo{background:transparent;color:var(--dim);border-color:var(--border)}.bo:hover{color:var(--text);border-color:var(--gold-border)}
+.bgh{background:transparent;color:var(--dim);border:1px solid transparent}.bgh:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.bd{background:transparent;color:var(--danger);border-color:rgba(192,57,43,.3)}.bd:hover{background:rgba(192,57,43,.1)}
+.bs{padding:5px 10px;font-size:.72rem}
+.fi{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.fs,.fi-in{padding:7px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:.8rem;transition:border-color .2s}
+.fs:focus,.fi-in:focus{outline:none;border-color:var(--gold-border)}
+.fi-in{flex:1;min-width:180px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:20px;transition:border-color .2s,transform .2s;overflow:hidden}
+.card:hover{border-color:var(--gold-border);transform:translateY(-1px)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+/* org cards */
+.och{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.on{color:var(--text);font-family:'DM Serif Display',Georgia,serif;font-size:1.05rem}
+.fb{background:none;border:none;cursor:pointer;color:var(--muted);padding:2px;transition:color .2s;font-size:.9rem}
+.fb.active{color:var(--gold)}
+.om{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.tb{font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:2px;border:1px solid}
+.tb-media{color:#7eb8d4;border-color:rgba(126,184,212,.3);background:rgba(126,184,212,.05)}
+.tb-think-tank{color:#a882d4;border-color:rgba(168,130,212,.3);background:rgba(168,130,212,.05)}
+.tb-ngo{color:#74c48a;border-color:rgba(116,196,138,.3);background:rgba(116,196,138,.05)}
+.tb-government{color:var(--gold);border-color:var(--gold-border);background:var(--gold-dim)}
+.tb-international{color:#d47e7e;border-color:rgba(212,126,126,.3);background:rgba(212,126,126,.05)}
+.ct{font-size:.72rem;color:var(--muted)}
+.od{font-size:.82rem;color:var(--dim);line-height:1.5;margin:8px 0 12px}
+.sb{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:2px;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.sp{color:var(--warning);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2)}
+.sa{color:var(--sage);background:rgba(74,124,89,.1);border:1px solid rgba(74,124,89,.2)}
+.sr{color:var(--danger);background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.2)}
+.si{color:#7eb8d4;background:rgba(126,184,212,.1);border:1px solid rgba(126,184,212,.2)}
+.so{color:#74c48a;background:rgba(116,196,138,.15);border:1px solid rgba(116,196,138,.3)}
+.of{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+.oa{display:flex;gap:4px}
+.dl{font-size:.7rem;color:var(--danger);display:flex;align-items:center;gap:4px}
+.dlok{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.np{margin-top:12px;padding:10px;background:rgba(0,0,0,.3);border-radius:var(--r);display:none}
+.np.open{display:block}
+.np textarea{width:100%;background:transparent;border:none;color:var(--dim);font-family:'DM Sans',system-ui,sans-serif;font-size:.8rem;resize:vertical;min-height:60px;outline:none}
+/* quiz grid */
+.qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.qc{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:20px;cursor:pointer;transition:all .2s}
+.qc:hover{border-color:var(--gold-border);background:rgba(201,168,76,.02)}
+.qi{width:40px;height:40px;background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;margin-bottom:12px}
+.qc h3{color:var(--text);margin-bottom:4px;font-size:1rem}.qc p{font-size:.78rem}
+.qcf{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.qct{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.qsb{font-size:.72rem;font-weight:600;color:var(--gold);background:var(--gold-dim);padding:2px 8px;border-radius:2px}
+.qsb.ns{color:var(--muted);background:none}
+/* modal */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:1000;padding:20px;backdrop-filter:blur(4px)}
+.modal.active{display:flex}
+.mb{background:var(--card);border:1px solid var(--border);border-radius:12px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;padding:28px}
+.mb.wide{max-width:700px}
+.mb::-webkit-scrollbar{width:4px}
+.mb::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.mc{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.2rem;padding:4px;transition:color .2s;line-height:1}
+.mc:hover{color:var(--text)}
+/* quiz question */
+.qn{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:8px}
+.qt{font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--text);line-height:1.4;margin-bottom:20px}
+.ol{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.ob{width:100%;text-align:left;padding:12px 16px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:var(--r);color:var(--dim);font-family:'DM Sans',system-ui,sans-serif;font-size:.85rem;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:10px}
+.ob:hover{border-color:var(--gold-border);color:var(--text)}
+.ob.correct{background:rgba(74,124,89,.15);border-color:rgba(74,124,89,.4);color:#74c48a;cursor:default}
+.ob.wrong{background:rgba(192,57,43,.1);border-color:rgba(192,57,43,.3);color:#e07070;cursor:default}
+.ob.disabled{cursor:default;pointer-events:none}
+.ol-l{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:2px;background:rgba(255,255,255,.05);font-size:.72rem;font-weight:700;flex-shrink:0}
+.ob.correct .ol-l{background:rgba(74,124,89,.3)}
+.ob.wrong .ol-l{background:rgba(192,57,43,.2)}
+.eb{padding:12px 14px;background:rgba(0,0,0,.3);border-left:2px solid var(--gold);border-radius:0 var(--r) var(--r) 0;font-size:.8rem;color:var(--dim);margin-bottom:16px;display:none}
+.eb.show{display:block}
+.qpb{height:3px;background:rgba(255,255,255,.05);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.qpf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .4s ease}
+.qnav{display:flex;justify-content:space-between;align-items:center}
+.qctr{font-size:.78rem;color:var(--muted)}
+/* results */
+.rs{text-align:center;padding:28px 0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.rn{font-family:'DM Serif Display',Georgia,serif;font-size:4rem;color:var(--gold);line-height:1;display:block}
+.rl{color:var(--dim);font-size:.9rem;margin-top:4px}
+.rd{margin:16px 0;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.rq{font-size:.82rem;font-weight:600;color:var(--dim);margin-bottom:6px}
+.ra{font-size:.8rem;display:flex;align-items:center;gap:6px}
+.ra.ok{color:#74c48a}.ra.bad{color:#e07070}
+.re{font-size:.78rem;color:var(--muted);margin-top:4px;font-style:italic}
+.rac{display:flex;justify-content:center;gap:10px;margin-top:20px}
+/* contacts */
+.av{width:44px;height:44px;border-radius:50%;background:var(--gold-dim);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',Georgia,serif;font-size:1.1rem;color:var(--gold);flex-shrink:0}
+.ch{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.cn{color:var(--text);font-family:'DM Serif Display',Georgia,serif;font-size:1rem}
+.cr{font-size:.78rem;color:var(--dim)}
+.ci{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:3px}
+.cno{margin-top:10px;padding:8px 10px;background:rgba(0,0,0,.3);border-radius:var(--r);font-size:.78rem;color:var(--dim);font-style:italic}
+.cf{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.fu{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fu.due{color:var(--warning)}
+/* forms */
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.fin,.fse,.fta{width:100%;padding:9px 12px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:.85rem;transition:border-color .2s;outline:none}
+.fin:focus,.fse:focus,.fta:focus{border-color:var(--gold-border)}
+.fta{min-height:80px;resize:vertical}
+.fse option{background:var(--card)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ff{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+/* cv */
+.cvg{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+.cvs{display:flex;flex-direction:column;gap:8px}
+.cvt{padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;text-align:left;color:var(--dim);font-family:'DM Sans',system-ui,sans-serif;font-size:.82rem;transition:all .2s;display:flex;align-items:center;gap:8px}
+.cvt:hover,.cvt.active{color:var(--text);border-color:var(--gold-border);background:var(--gold-dim)}
+.cvp{background:white;color:#1a1a1a;border-radius:var(--rl);padding:40px;min-height:500px;font-family:Georgia,serif;font-size:12px;line-height:1.5}
+.cvp.empty{background:rgba(255,255,255,.02);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+/* interview */
+.ityp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ib{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:24px}
+.iq{font-family:'DM Serif Display',Georgia,serif;font-size:1.25rem;color:var(--text);line-height:1.4;margin-bottom:20px}
+.itp{padding:12px 14px;background:var(--gold-dim);border-left:2px solid var(--gold);border-radius:0 var(--r) var(--r) 0;font-size:.8rem;color:var(--dim);margin-bottom:16px}
+.itp strong{color:var(--gold)}
+.ab{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:.85rem;padding:12px;min-height:100px;resize:vertical;outline:none;transition:border-color .2s}
+.ab:focus{border-color:var(--gold-border)}
+.sam{margin-top:12px;padding:12px 14px;background:rgba(74,124,89,.08);border-left:2px solid #4a7c59;border-radius:0 var(--r) var(--r) 0;font-size:.8rem;color:var(--dim);font-style:italic;display:none}
+.sam.show{display:block}
+/* deadlines */
+.dtl{position:relative;padding-left:24px}
+.dtl::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.di{position:relative;margin-bottom:20px}
+.dd{position:absolute;left:-24px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:var(--surface)}
+.dd.urgent{border-color:var(--danger);background:rgba(192,57,43,.2)}
+.dd.done{border-color:var(--sage);background:rgba(74,124,89,.2)}
+.ddate{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.dname{color:var(--text);font-weight:500;font-size:.9rem}
+.ddays{font-size:.75rem;margin-top:2px}
+.ddays.urgent{color:var(--danger)}.ddays.soon{color:var(--warning)}.ddays.ok{color:var(--muted)}
+/* toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:12px 16px;font-size:.83rem;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.4);transform:translateY(20px);opacity:0;transition:all .3s;z-index:2000;display:flex;align-items:center;gap:8px;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.ti.ok{color:#4a7c59}.ti.err{color:var(--danger)}.ti.info{color:var(--gold)}
+/* skills */
+.skr{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.skl{font-size:.78rem;color:var(--dim);width:155px;flex-shrink:0}
+.skb{flex:1;height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.skf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .8s cubic-bezier(.25,1,.5,1)}
+.skp{font-size:.75rem;color:var(--gold);width:32px;text-align:right}
+/* reading */
+.ri{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.ri:last-child{border-bottom:none}
+.rinum{font-family:'DM Serif Display',Georgia,serif;font-size:1.4rem;color:var(--gold);opacity:.4;line-height:1;flex-shrink:0;width:24px}
+.rco h4{color:var(--text);font-size:.88rem;margin-bottom:2px;font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.rco p{font-size:.77rem}
+.rtag{display:inline-block;font-size:.67rem;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:2px;margin-top:4px;border:1px solid}
+/* checklist */
+.cli{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.clb{width:18px;height:18px;border:1px solid var(--border);border-radius:2px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#4a7c59;transition:all .2s;cursor:pointer}
+.clb.done{background:rgba(74,124,89,.2);border-color:rgba(74,124,89,.4)}
+.cll{font-size:.83rem;color:var(--dim)}
+.cll.done{text-decoration:line-through;color:var(--muted)}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty i{font-size:2.5rem;margin-bottom:12px;opacity:.3;display:block}
+.empty p{font-size:.85rem}
+.div{height:1px;background:var(--border);margin:16px 0}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px var(--card) inset;-webkit-text-fill-color:var(--text)}
+@media(max-width:768px){header{flex-direction:column;align-items:flex-start;gap:12px}.stats{grid-template-columns:repeat(2,1fr)}.cvg{grid-template-columns:1fr}.fr{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header style="text-align: center; margin: 1rem 0 2rem; padding: 1rem; background: linear-gradient(135deg, rgba(var(--primary), 0.1), rgba(var(--primary), 0.05)); border-radius: 12px;">
-            <h1 style="color: rgba(var(--primary-dark)); margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
-                <i class="fas fa-landmark"></i> Solal's Political Career Hub
-            </h1>
-            <p>Track internships, master political skills, and build your network</p>
-        </header>
+<header>
+  <div class="hl">
+    <h1><i class="fas fa-landmark" style="font-size:.7em;color:var(--gold)"></i> Solal's <span>Political</span> Career Hub</h1>
+    <p>Track internships · Master political skills · Build your network</p>
+  </div>
+  <div class="ha">
+    <button class="btn bo bs" onclick="exportAllData()"><i class="fas fa-download"></i> Export</button>
+    <button class="btn bo bs" onclick="importData()"><i class="fas fa-upload"></i> Import</button>
+    <button class="btn bg bs" onclick="openAddOrgModal()"><i class="fas fa-plus"></i> Add Org</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <nav>
+    <button class="nb active" onclick="switchTab('tracker',this)"><i class="fas fa-briefcase"></i> Tracker</button>
+    <button class="nb" onclick="switchTab('quizzes',this)"><i class="fas fa-graduation-cap"></i> Quizzes</button>
+    <button class="nb" onclick="switchTab('networking',this)"><i class="fas fa-handshake"></i> Network</button>
+    <button class="nb" onclick="switchTab('deadlines',this)"><i class="fas fa-calendar-alt"></i> Deadlines</button>
+    <button class="nb" onclick="switchTab('interviews',this)"><i class="fas fa-comments"></i> Interview Sim</button>
+    <button class="nb" onclick="switchTab('cv-builder',this)"><i class="fas fa-file-alt"></i> CV Builder</button>
+    <button class="nb" onclick="switchTab('skills',this)"><i class="fas fa-chart-bar"></i> Skills</button>
+    <button class="nb" onclick="switchTab('reading',this)"><i class="fas fa-book-open"></i> Reading</button>
+  </nav>
 
-        <div class="tabs">
-            <button class="tab-button active" onclick="switchTab('tracker')">
-                <i class="fas fa-briefcase"></i> Tracker
-            </button>
-            <button class="tab-button" onclick="switchTab('quizzes')">
-                <i class="fas fa-graduation-cap"></i> Skill Quizzes
-            </button>
-            <button class="tab-button" onclick="switchTab('networking')">
-                <i class="fas fa-handshake"></i> Networking
-            </button>
-            <button class="tab-button" onclick="switchTab('cv-builder')">
-                <i class="fas fa-file-alt"></i> CV Builder
-            </button>
-            <button class="tab-button" onclick="switchTab('interviews')">
-                <i class="fas fa-comments"></i> Interview Sim
-            </button>
+  <!-- TRACKER -->
+  <div id="tracker" class="tab active">
+    <div class="sh"><h2 class="st">Internship Tracker</h2><button class="btn bg bs" onclick="openAddOrgModal()"><i class="fas fa-plus"></i> Add Organization</button></div>
+    <div class="fi">
+      <select id="tf" class="fs" onchange="renderOrgs()"><option value="all">All Types</option><option value="media">Media</option><option value="think-tank">Think Tanks</option><option value="ngo">NGOs</option><option value="government">Government</option><option value="international">International</option></select>
+      <select id="sf" class="fs" onchange="renderOrgs()"><option value="all">All Statuses</option><option value="pending">Pending</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="rejected">Rejected</option></select>
+      <select id="sof" class="fs" onchange="renderOrgs()"><option value="default">Sort: Default</option><option value="name">Sort: A–Z</option><option value="deadline">Sort: Deadline</option><option value="favorite">Sort: Favorites</option></select>
+      <input type="text" id="si" class="fi-in" placeholder="Search organizations…" oninput="renderOrgs()">
+    </div>
+    <div id="orgs" class="cg"></div>
+  </div>
+
+  <!-- QUIZZES -->
+  <div id="quizzes" class="tab">
+    <div class="sh"><div><h2 class="st">Political Skill Quizzes</h2><p style="margin-top:4px">Test and track your knowledge</p></div></div>
+    <div class="qg" id="quiz-grid"></div>
+  </div>
+
+  <!-- NETWORK -->
+  <div id="networking" class="tab">
+    <div class="sh"><h2 class="st">Network</h2><button class="btn bg bs" onclick="openAddContactModal()"><i class="fas fa-user-plus"></i> Add Contact</button></div>
+    <div class="fi">
+      <input type="text" id="cs" class="fi-in" placeholder="Search contacts…" oninput="renderContacts()">
+      <select id="cof" class="fs" onchange="renderContacts()"><option value="all">All Organizations</option></select>
+    </div>
+    <div id="contacts" class="cg"></div>
+  </div>
+
+  <!-- DEADLINES -->
+  <div id="deadlines" class="tab">
+    <div class="sh"><h2 class="st">Application Deadlines</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="card"><h3 style="color:var(--text);margin-bottom:16px">Upcoming Deadlines</h3><div id="dtl" class="dtl"></div></div>
+      <div class="card"><h3 style="color:var(--text);margin-bottom:16px">Application Progress</h3><div id="aprog"></div><div class="div"></div><h3 style="color:var(--text);margin-bottom:12px">Quick Checklist</h3><div id="chk"></div></div>
+    </div>
+  </div>
+
+  <!-- INTERVIEW SIM -->
+  <div id="interviews" class="tab">
+    <div class="sh"><h2 class="st">Interview Simulator</h2></div>
+    <div class="ityp">
+      <button class="btn bo" onclick="startInterview('media')"><i class="fas fa-newspaper"></i> Media</button>
+      <button class="btn bo" onclick="startInterview('think-tank')"><i class="fas fa-brain"></i> Think Tank</button>
+      <button class="btn bo" onclick="startInterview('ngo')"><i class="fas fa-hands-helping"></i> NGO</button>
+      <button class="btn bo" onclick="startInterview('government')"><i class="fas fa-landmark"></i> Government</button>
+      <button class="btn bo" onclick="startInterview('eu')"><i class="fas fa-globe-europe"></i> EU / Intl</button>
+    </div>
+    <div id="ibox" style="display:none" class="ib">
+      <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:8px" id="ilabel"></div>
+      <div class="iq" id="iq"></div>
+      <div class="itp" id="itip"></div>
+      <textarea class="ab" id="inotes" placeholder="Type your answer here…"></textarea>
+      <div class="sam" id="isam"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn bo bs" onclick="toggleSam()"><i class="fas fa-lightbulb"></i> Show Sample</button>
+        <button class="btn bo bs" onclick="nextIQ()"><i class="fas fa-arrow-right"></i> Next Question</button>
+        <button class="btn bgh bs" onclick="document.getElementById('ibox').style.display='none'">End Session</button>
+      </div>
+    </div>
+    <div id="iempty" class="empty"><i class="fas fa-comments"></i><p>Select an internship type above to begin.</p></div>
+  </div>
+
+  <!-- CV BUILDER -->
+  <div id="cv-builder" class="tab">
+    <div class="sh"><h2 class="st">CV Builder</h2></div>
+    <div class="cvg">
+      <div class="cvs">
+        <p style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;color:var(--muted)">Templates</p>
+        <button class="cvt" onclick="loadCV('fr',this)"><i class="fas fa-flag"></i> French Academic</button>
+        <button class="cvt" onclick="loadCV('en',this)"><i class="fas fa-globe"></i> English International</button>
+        <button class="cvt" onclick="loadCV('political',this)"><i class="fas fa-landmark"></i> Political Internship</button>
+        <button class="cvt" onclick="loadCV('research',this)"><i class="fas fa-microscope"></i> Research / Think Tank</button>
+        <div class="div"></div>
+        <button class="btn bo" onclick="printCV()" style="width:100%;justify-content:center"><i class="fas fa-print"></i> Print / Save PDF</button>
+        <button class="btn bo" onclick="copyCV()" style="width:100%;justify-content:center;margin-top:6px"><i class="fas fa-copy"></i> Copy Text</button>
+        <div class="div"></div>
+        <p style="font-size:.72rem;color:var(--muted)">Use browser Print → Save as PDF for best results.</p>
+      </div>
+      <div><div id="cvp" class="cvp empty">Select a template to preview</div></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" class="tab">
+    <div class="sh"><h2 class="st">Skill Tracker</h2><p style="font-size:.8rem;color:var(--muted)">Based on your quiz performance</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="card"><h3 style="color:var(--text);margin-bottom:16px">Knowledge Areas</h3><div id="skbars"></div></div>
+      <div class="card"><h3 style="color:var(--text);margin-bottom:16px">Quiz History</h3><div id="qhist"></div></div>
+    </div>
+  </div>
+
+  <!-- READING -->
+  <div id="reading" class="tab">
+    <div class="sh"><h2 class="st">Essential Reading</h2><p>Books, reports and articles for a political career</p></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px" id="rdlist"></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="org-modal" class="modal">
+  <div class="mb">
+    <div class="mh"><h2 style="font-size:1.2rem;color:var(--text)" id="omt">Add Organization</h2><button class="mc" onclick="closeOrgModal()"><i class="fas fa-times"></i></button></div>
+    <form id="org-form">
+      <div class="fr"><div class="fg"><label class="fl">Name *</label><input type="text" id="on" class="fin" required placeholder="e.g. Le Monde"></div><div class="fg"><label class="fl">Country *</label><input type="text" id="oco" class="fin" value="France" required></div></div>
+      <div class="fr"><div class="fg"><label class="fl">Type *</label><select id="oty" class="fse" required><option value="">Select…</option><option value="media">Media</option><option value="think-tank">Think Tank</option><option value="ngo">NGO</option><option value="government">Government</option><option value="international">International</option></select></div><div class="fg"><label class="fl">Status</label><select id="ost" class="fse"><option value="pending">Pending</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="offer">Offer</option><option value="rejected">Rejected</option></select></div></div>
+      <div class="fg"><label class="fl">Description *</label><textarea id="ode" class="fta" required placeholder="Brief description…"></textarea></div>
+      <div class="fr"><div class="fg"><label class="fl">Website</label><input type="url" id="owe" class="fin" placeholder="https://…"></div><div class="fg"><label class="fl">Deadline</label><input type="date" id="odl" class="fin"></div></div>
+      <div class="fg"><label class="fl">Notes</label><textarea id="ono" class="fta" placeholder="Personal notes, tips…" style="min-height:60px"></textarea></div>
+      <div class="ff"><button type="button" class="btn bgh" onclick="closeOrgModal()">Cancel</button><button type="submit" class="btn bg" id="osb">Add Organization</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="contact-modal" class="modal">
+  <div class="mb">
+    <div class="mh"><h2 style="font-size:1.2rem;color:var(--text)" id="cmt">Add Contact</h2><button class="mc" onclick="closeContactModal()"><i class="fas fa-times"></i></button></div>
+    <form id="contact-form">
+      <div class="fr"><div class="fg"><label class="fl">Name *</label><input type="text" id="cna" class="fin" required></div><div class="fg"><label class="fl">Organization</label><input type="text" id="cor" class="fin"></div></div>
+      <div class="fr"><div class="fg"><label class="fl">Position</label><input type="text" id="cpo" class="fin"></div><div class="fg"><label class="fl">Email</label><input type="email" id="cem" class="fin"></div></div>
+      <div class="fr"><div class="fg"><label class="fl">Phone</label><input type="tel" id="cph" class="fin"></div><div class="fg"><label class="fl">LinkedIn URL</label><input type="url" id="cli" class="fin" placeholder="https://linkedin.com/in/…"></div></div>
+      <div class="fg"><label class="fl">Follow-up Date</label><input type="date" id="cfu" class="fin"></div>
+      <div class="fg"><label class="fl">Notes / How we met</label><textarea id="cno" class="fta"></textarea></div>
+      <div class="ff"><button type="button" class="btn bgh" onclick="closeContactModal()">Cancel</button><button type="submit" class="btn bg">Add Contact</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="quiz-modal" class="modal">
+  <div class="mb wide">
+    <div class="mh">
+      <div><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:4px" id="qmtag"></div><h2 style="font-size:1.2rem;color:var(--text)" id="qmt">Quiz</h2></div>
+      <button class="mc" onclick="closeQuizModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="qview">
+      <div class="qpb"><div class="qpf" id="qpf"></div></div>
+      <div class="qn" id="qqn"></div>
+      <div class="qt" id="qqt"></div>
+      <div class="ol" id="qopts"></div>
+      <div class="eb" id="qexpl"></div>
+      <div class="qnav"><span class="qctr" id="qctr"></span><button class="btn bg" id="qnxt" onclick="quizNext()">Next</button></div>
+    </div>
+    <div id="qres" style="display:none">
+      <div class="rs"><span class="rn" id="rsn"></span><div class="rl" id="rsl"></div><div style="margin-top:8px;font-size:.8rem;color:var(--muted)" id="rsb"></div></div>
+      <div id="rdet"></div>
+      <div class="rac"><button class="btn bo" onclick="restartQuiz()"><i class="fas fa-redo"></i> Retry</button><button class="btn bg" onclick="closeQuizModal()">Done</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="ti" id="ti"></span><span id="tm"></span></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const DORGS=[
+  {id:'le-monde',name:'Le Monde',type:'media',country:'France',description:"France's newspaper of record — strong political analysis, international coverage and investigative journalism.",website:'https://lemonde.fr',status:'pending',favorite:false,notes:'',deadline:'2026-04-30'},
+  {id:'liberation',name:'Libération',type:'media',country:'France',description:'Left-leaning daily with strong investigative journalism and political commentary. Founded by Jean-Paul Sartre.',website:'https://liberation.fr',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'le-figaro',name:'Le Figaro',type:'media',country:'France',description:'Conservative French daily with strong political reporting and international affairs coverage.',website:'https://lefigaro.fr',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'nyt',name:'The New York Times',type:'media',country:'USA',description:'Prestigious global newspaper with legendary political journalism and investigative reporting.',website:'https://nytimes.com',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'ifri',name:'IFRI',type:'think-tank',country:'France',description:'Institut Français des Relations Internationales — premier French think tank for geopolitics and international relations research.',website:'https://ifri.org',status:'pending',favorite:false,notes:'',deadline:'2026-05-15'},
+  {id:'iris',name:'IRIS',type:'think-tank',country:'France',description:'Institut de Relations Internationales et Stratégiques. Independent think tank specialising in strategic and geopolitical issues.',website:'https://iris-france.org',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'terra-nova',name:'Terra Nova',type:'think-tank',country:'France',description:'Progressive think tank close to the PS, focusing on social, economic and democratic reform policy.',website:'https://tnova.fr',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'fondation-schuman',name:'Fondation Robert Schuman',type:'think-tank',country:'France',description:'European think tank focused on EU integration, governance and foreign policy.',website:'https://robert-schuman.eu',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'amnesty-fr',name:'Amnesty International France',type:'ngo',country:'France',description:'Human rights NGO focused on advocacy, research and campaigning on global human rights.',website:'https://amnesty.fr',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'rsf',name:'Reporters Sans Frontières',type:'ngo',country:'France',description:'Defends freedom of information and press freedom worldwide. Internships in advocacy and research.',website:'https://rsf.org',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'assemblee',name:'Assemblée Nationale',type:'government',country:'France',description:"France's National Assembly — internships in parliamentary offices of MPs across all political groups.",website:'https://assemblee-nationale.fr',status:'pending',favorite:false,notes:'',deadline:'2026-06-01'},
+  {id:'senat',name:'Sénat',type:'government',country:'France',description:'French Senate — research and administrative internships in committees and senator offices.',website:'https://senat.fr',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'quai-dorsay',name:"Ministère de l'Europe et des Affaires étrangères",type:'government',country:'France',description:"France's foreign ministry — prestigious internships in international affairs, diplomacy and multilateral policy.",website:'https://diplomatie.gouv.fr',status:'pending',favorite:false,notes:'',deadline:'2026-05-01'},
+  {id:'ep',name:'European Parliament',type:'international',country:'EU',description:'Robert Schuman traineeship — Brussels or Strasbourg, 5 months, paid. Apply 6 months ahead.',website:'https://europarl.europa.eu/traineeships',status:'pending',favorite:false,notes:'',deadline:'2026-10-01'},
+  {id:'onu',name:'United Nations (NY / Geneva)',type:'international',country:'International',description:'Internship programmes in political affairs, human rights, and communications.',website:'https://careers.un.org',status:'pending',favorite:false,notes:'',deadline:null},
+  {id:'coe',name:'Council of Europe',type:'international',country:'EU',description:'Internships in human rights, democracy and rule of law. Based in Strasbourg.',website:'https://www.coe.int/en/web/jobs/internship',status:'pending',favorite:false,notes:'',deadline:null}
+];
+const DCONT=[
+  {id:'c1',name:'Jean Dupont',organization:'Le Monde',position:'Political Editor',email:'j.dupont@lemonde.fr',phone:'+33 1 44 88 99 00',linkedin:'',followup:'2026-05-01',notes:'Met at Sciences Po journalism conference. Interested in collaborative research pieces.'},
+  {id:'c2',name:'Marie Martin',organization:'IFRI',position:'Research Fellow (Geopolitics)',email:'m.martin@ifri.org',phone:'+33 1 40 61 60 00',linkedin:'',followup:'2026-04-20',notes:'Discussed potential internship in the Americas desk. Follow up after Easter break.'},
+  {id:'c3',name:'Sophie Laurent',organization:'Assemblée Nationale',position:'Parliamentary Attaché',email:'s.laurent@assemblee-nationale.fr',phone:'',linkedin:'',followup:null,notes:'Connected via Sciences Po alumni network. Offered to pass on CV to her deputy.'}
+];
+
+const QUIZZES={
+'current-events':{title:'Current Events',tag:'Updated March 2025',icon:'fa-newspaper',questions:[
+  {q:"In France's 2024–25 political crisis, which PM did Macron appoint in January 2025 after Barnier's government fell?",opts:['Bruno Retailleau','François Bayrou','Gérald Darmanin','Élisabeth Borne'],a:1,e:"François Bayrou, leader of centrist MoDem and longtime Macron ally, was appointed PM in January 2025 after Barnier was ousted via censure — the fourth PM in under a year."},
+  {q:"Which German party won the most seats in the February 2025 Bundestag elections?",opts:['SPD (Scholz)','AfD','CDU/CSU (Merz)','The Greens'],a:2,e:"CDU/CSU under Friedrich Merz came first in snap elections triggered by Scholz losing a confidence vote. The AfD came second with a historic result."},
+  {q:"What major US foreign policy shift occurred in early 2025 regarding Ukraine?",opts:['US increased military aid by 50%','Trump paused military aid and pushed for ceasefire talks','US deployed ground troops to Poland','Congress passed a new $60bn aid package'],a:1,e:"The Trump administration paused US military aid to Ukraine and signalled openness to ceasefire talks — a sharp departure from Biden-era policy that alarmed European NATO allies."},
+  {q:"What AI model launched by DeepSeek in January 2025 shocked Western tech markets?",opts:['DeepSeek R1','DeepSeek GPT-4','DeepSeek Titan','DeepSeek Phi'],a:0,e:"DeepSeek R1, built by a Chinese startup at a fraction of US models' cost, caused a major sell-off in AI stocks (notably Nvidia) and reignited debates about Western AI dominance."},
+  {q:"Which country's president was impeached and arrested in early 2025 after declaring martial law?",opts:['Taiwan','South Korea','Japan','Philippines'],a:1,e:"South Korean President Yoon Suk-yeol declared martial law in December 2024, was overturned by the National Assembly within hours, impeached, and arrested in January 2025."},
+  {q:"In March 2025, the EU proposed a major defence spending plan. What was it called?",opts:['EU Defence Fund','ReArm Europe','Strategic Compass Plus','NATO Supplement Plan'],a:1,e:"The ReArm Europe plan (€800bn) was proposed by the European Commission in March 2025, allowing member states to increase defence spending outside EU fiscal rules — a historic shift."},
+  {q:"What happened in Syria in December 2024?",opts:['Iran launched offensive to support Assad','Assad\'s government fell after rebels took Damascus','A UN peace deal was signed in Geneva','Israel formally annexed the Golan Heights'],a:1,e:"HTS-led rebels swept through Syria in weeks, capturing Damascus on December 8, 2024. Assad fled to Russia, ending his family's 54-year rule and reshaping the region."},
+  {q:"Which EU report (2024) argued for a radical overhaul of European competitiveness?",opts:['The Macron Sovereignty Report','The Draghi Competitiveness Report','The Von der Leyen Industrial Strategy','The Scholz Green Memorandum'],a:1,e:"Mario Draghi's 2024 report argued Europe faces an 'existential challenge' due to its gap with the US and China, calling for €800bn in additional annual investment."},
+  {q:"What policy did Trump announce on 'Liberation Day' (April 2, 2025)?",opts:['Ban on Chinese tech imports','Sweeping tariffs on imports from most countries','Withdrawal from the WTO','100% tariff on European agriculture only'],a:1,e:"Trump announced broad tariffs on dozens of countries — 20% on EU goods, 34% on China etc. — triggering retaliation and fears of a global recession."},
+  {q:"Who replaced Justin Trudeau as leader of Canada's Liberal Party in early 2025?",opts:['Chrystia Freeland','Mark Carney','Jagmeet Singh','Melanie Joly'],a:1,e:"Mark Carney, former Governor of the Bank of Canada and Bank of England, replaced Trudeau as Liberal leader in March 2025, leading the Liberals to a surprising election victory amid Trump's tariff threats."}
+]},
+'political-theory':{title:'Political Theory',tag:'Political Philosophy',icon:'fa-book',questions:[
+  {q:"Which philosopher argued the state of nature is a 'war of all against all', justifying an absolute sovereign?",opts:['John Locke','Jean-Jacques Rousseau','Thomas Hobbes','Montesquieu'],a:2,e:"Hobbes's Leviathan (1651) argues that without authority life would be 'solitary, poor, nasty, brutish, and short', justifying an absolute sovereign to maintain order."},
+  {q:"What is John Rawls's 'veil of ignorance' designed to produce?",opts:['The most efficient economic system','Principles of justice chosen without knowledge of your social position','A theory of natural rights','A justification for meritocracy'],a:1,e:"In A Theory of Justice (1971), Rawls asks us to choose societal principles not knowing our position in society — producing 'justice as fairness' and the difference principle."},
+  {q:"Montesquieu's 'séparation des pouvoirs' refers to:",opts:['Division between central and regional governments','Separation of church and state','Division into legislative, executive, and judicial branches','Popular sovereignty'],a:2,e:"Montesquieu's L'Esprit des Lois (1748) argued for separating government into three branches to prevent tyranny — foundational for the US Constitution and French political thought."},
+  {q:"Max Weber defined the state as the entity holding the monopoly on:",opts:['Tax collection','Legitimate violence within a territory','Economic production','Foreign policy'],a:1,e:"Weber defined the state as holding the monopoly on the legitimate use of physical force within a given territory — a cornerstone of modern political sociology."},
+  {q:"Hannah Arendt's 'Origins of Totalitarianism' (1951) primarily analyses:",opts:['British colonialism','Nazi Germany and Stalinist USSR','Cold War democracies','Ottoman and Habsburg Empires'],a:1,e:"Arendt traced the ideological and institutional roots of totalitarianism through Nazi Germany and Soviet Stalinism, arguing they represented an unprecedented form of domination."},
+  {q:"Huntington's 'Clash of Civilizations' (1996) argues that future conflicts will primarily occur:",opts:['Due to economic inequality','Along cultural and civilizational lines','Because democracy is spreading','Because nation-states are becoming irrelevant'],a:1,e:"Huntington argued post-Cold War conflicts would be shaped by cultural and religious identities rather than ideology or economics — influential but heavily contested."},
+  {q:"'Laïcité', the French principle of secularism, refers to:",opts:['A ban on all religious practice','Strict separation of religion from the state/public sphere','Equal state funding of all religions','Freedom of worship only'],a:1,e:"Laïcité, enshrined in the 1905 law, mandates strict separation of religion from the state — the defining feature of French Republicanism, distinct from Anglo-Saxon secularism."},
+  {q:"Michael Sandel is associated with 'communitarianism', which argues:",opts:['Individual rights are supreme','Community and shared values are constitutive of identity and cannot be separated from politics','The free market allocates values most fairly','International institutions should replace nation-states'],a:1,e:"Sandel (and MacIntyre, Taylor) argued against Rawlsian liberalism: community and shared values are not merely preferences but are constitutive of who we are — the self is 'encumbered'."},
+  {q:"Gramsci's 'cultural hegemony' means:",opts:['Military domination by a great power','Ideological dominance of the ruling class through cultural institutions','The global spread of American culture','The Marxist base/superstructure model'],a:1,e:"Gramsci argued ruling classes maintain power through cultural and ideological dominance — controlling education, media, and institutions to make their worldview seem 'natural' and inevitable."},
+  {q:"'Subsidiarity' in EU law means:",opts:['All decisions should be made at EU level','Decisions should be made at the lowest appropriate level of governance','Member states must subsidise poorer regions','The EU budget must balance'],a:1,e:"Subsidiarity (Article 5 TEU): EU should only act where objectives cannot be sufficiently achieved by member states — a key principle balancing EU competence with national autonomy."},
+  {q:"Isaiah Berlin's 'positive liberty' refers to:",opts:['Freedom from external constraints','The actual capacity to achieve one\'s goals and self-realisation','The right to vote','Constitutionally guaranteed rights'],a:1,e:"Berlin's 'Two Concepts of Liberty' (1958): negative liberty = freedom from interference; positive liberty = capacity to act and realise one's potential. Positive liberty can justify state paternalism."},
+  {q:"French republican thought about citizenship is primarily based on:",opts:['Multiculturalism','Communautarisme','Universalism / civic nationalism','Ethnic nationalism'],a:2,e:"French Republicanism is built on universalist civic nationalism: citizenship is based on shared republican values (liberté, égalité, fraternité), not ethnicity or religious community."}
+]},
+'eu-institutions':{title:'EU & French Institutions',tag:'Institutional Knowledge',icon:'fa-university',questions:[
+  {q:"Which EU institution has the sole right to initiate legislation?",opts:['European Parliament','Council of the EU','European Commission','European Court of Justice'],a:2,e:"The European Commission holds the monopoly on legislative initiative within the EU's ordinary legislative procedure — it proposes, Parliament and Council co-decide."},
+  {q:"In the ordinary legislative procedure, who co-decides on EU laws?",opts:['Commission and Council alone','European Parliament and Council of the EU','European Council and Commission','Member state parliaments collectively'],a:1,e:"The OLP (co-decision): the Commission proposes, then both the European Parliament and the Council of the EU must approve — up to 3 readings. The main law-making process for most EU areas."},
+  {q:"What is the primary role of the European Court of Justice (ECJ)?",opts:['To prosecute war crimes','To interpret and ensure compliance with EU law','To manage EU monetary policy','To arbitrate border disputes'],a:1,e:"The ECJ, based in Luxembourg, is the supreme court on EU law. It rules on whether member states and EU institutions comply with EU treaties and legislation."},
+  {q:"In the French Fifth Republic, who holds executive power?",opts:['Prime Minister alone','Parliament alone','Both President and Prime Minister (bicephalous executive)','The Constitutional Council'],a:2,e:"France has a semi-presidential, bicephalous executive: the President (directly elected, strong powers) and Prime Minister (accountable to Parliament). Power shifts dramatically during cohabitation."},
+  {q:"'Cohabitation' in French politics means:",opts:['A formal coalition government','President and PM are from opposing political parties','A constitutional amendment procedure','A joint session of Parliament and Senate'],a:1,e:"Cohabitation occurs when the President and parliamentary majority (thus PM) are from opposing parties. France experienced it three times: 1986–88, 1993–95, 1997–2002."},
+  {q:"What does the French 'Conseil constitutionnel' do?",opts:['Acts as Supreme Court for all criminal matters','Reviews constitutionality of legislation','Advises the President on foreign policy','Organises elections'],a:1,e:"The Conseil constitutionnel reviews laws for constitutional compliance (a priori and a posteriori via QPC). It is not a supreme court — distinct from the Conseil d'État and Cour de cassation."},
+  {q:"What is Qualified Majority Voting (QMV) in the Council of the EU?",opts:['A simple majority of member states','55% of member states representing 65% of the EU population','Unanimity of all 27 member states','75% of MEPs'],a:1,e:"QMV requires 55% of member states (at least 15) representing at least 65% of EU population. Unanimity still required for taxation, foreign policy, and constitutional matters."},
+  {q:"Which article of the EU Treaty covers a member state leaving the EU?",opts:['Article 7','Article 49','Article 50','Article 127'],a:2,e:"Article 50 TEU sets out the withdrawal procedure — famously invoked by the UK in March 2017, beginning the Brexit process."},
+  {q:"The 'Spitzenkandidat' process links the Commission presidency to:",opts:['Direct popular election','The result of European Parliament elections — largest group\'s candidate becomes President','European Council appointment only','A lottery among Commissioners'],a:1,e:"Established in 2014, the Spitzenkandidat system means the largest EU party's lead candidate is nominated for Commission President — though the European Council retains the formal right of proposal."},
+  {q:"Article 49.3 of the French Constitution allows the government to:",opts:['Issue presidential decrees bypassing Parliament','Pass budget bills without a vote, subject to censure risk','Call a referendum','Dissolve local governments'],a:1,e:"49.3 lets the government stake its existence on a text: it passes unless a motion de censure is filed within 24h and succeeds. Used controversially for contested budgets — Barnier's use in 2024 triggered his ousting."}
+]},
+'international-relations':{title:'International Relations',tag:'Global Politics',icon:'fa-globe',questions:[
+  {q:"What does 'realism' in IR theory hold?",opts:['States cooperate naturally based on shared values','States act in self-interest in an anarchic system','International institutions govern state behaviour','Economic interdependence prevents war'],a:1,e:"Realism (Morgenthau, Waltz) holds that IR is defined by anarchy — no world government — and state self-interest/power maximisation. War is always possible."},
+  {q:"'Soft power', as defined by Joseph Nye, means:",opts:['Military deterrence through superior technology','Economic coercion via sanctions','Influencing others through attraction and persuasion rather than coercion','Intelligence operations to destabilise rivals'],a:2,e:"Nye coined 'soft power' to describe influence through culture, values, and diplomacy rather than military or economic coercion. France's cultural diplomacy (TV5, Francophonie, Alliance française) is a classic example."},
+  {q:"The 'Responsibility to Protect' (R2P) doctrine holds that:",opts:['States have absolute sovereignty in all circumstances','The international community can intervene when states fail to protect civilians from atrocities','The UN Security Council can veto any intervention','Humanitarian aid must always be politically neutral'],a:1,e:"R2P, endorsed by the UN in 2005: sovereignty entails responsibility. When states fail to protect their populations from genocide or ethnic cleansing, the international community has grounds to intervene."},
+  {q:"'Democratic Peace Theory' argues:",opts:['Democracies are more powerful militarily','Democracies rarely go to war with each other','Democracy is the natural end-state of political development','Democracies have stronger economic growth'],a:1,e:"Democratic Peace Theory (Kant, Doyle, Russett) holds that liberal democracies almost never wage war against each other — a major empirical finding and argument for democracy promotion."},
+  {q:"What does 'NATO Article 5' guarantee?",opts:['Free trade among NATO members','Collective defence: an attack on one is an attack on all','A nuclear first-strike policy','Democratic governance requirements for membership'],a:1,e:"Article 5 of the Washington Treaty (1949): an armed attack against one NATO member is considered an attack against all, obligating collective response."},
+  {q:"What is the main criticism of IMF structural adjustment programmes?",opts:['They increase state spending too much','Conditionality austerity measures harm social services and growth in developing nations','They are insufficiently enforced','They favour European economies unfairly'],a:1,e:"Critics (Stiglitz, UNCTAD) argue IMF conditionality — spending cuts, privatisation, liberalisation — deepens inequality, undermines public services, and produces 'lost decades' in developing economies."},
+  {q:"BRICS expanded in 2024. Which countries joined?",opts:['Turkey, Mexico, Indonesia, Nigeria','Egypt, Ethiopia, Iran, UAE, Saudi Arabia','Pakistan, Argentina, Algeria, Vietnam','South Korea, Japan, Australia, Canada'],a:1,e:"In 2024, BRICS expanded to include Egypt, Ethiopia, Iran, UAE, and Saudi Arabia — deepening its challenge to the US-dominated liberal international order, particularly in trade and finance."},
+  {q:"'Bandwagoning' in IR means:",opts:['Allying with the strongest power even if it is threatening','Balancing against the most powerful state','Forming alliances based on economics only','Pursuing neutrality in great-power conflicts'],a:0,e:"Bandwagoning (opposite of balancing) refers to weaker states joining forces with — rather than against — the dominant power. Realists debate when states bandwagon vs. balance."},
+  {q:"The 'security dilemma' describes:",opts:['A state\'s inability to defend itself against a great power','How one state\'s defensive measures can be perceived as threatening by others, triggering an arms race','The problem of nuclear deterrence failing','A situation where two states must go to war'],a:1,e:"The security dilemma (Herz, Jervis): one state's defensive buildup is perceived as offensive by rivals, prompting counter-buildup — creating insecurity for all even without hostile intent."},
+  {q:"What is 'multilateralism' in diplomacy?",opts:['Negotiations conducted in multiple languages','Policy coordination among three or more states via shared rules and institutions','Bilateral trade agreements','A policy of non-intervention'],a:1,e:"Multilateralism refers to international coordination among multiple states through common principles and institutions (UN, WTO, NATO), as opposed to bilateral or unilateral approaches."}
+]},
+'policy-analysis':{title:'Policy Analysis',tag:'Applied Politics',icon:'fa-chart-line',questions:[
+  {q:"What is the 'Overton Window' in policy?",opts:['A technique for analysing public budgets','The range of ideas currently considered politically acceptable','A framework for evaluating policy costs','A method for polling public opinion'],a:1,e:"The Overton Window describes the spectrum of policies deemed politically feasible at a given time. Think tanks and activists try to shift it by normalising previously fringe ideas."},
+  {q:"What is a 'deadweight loss' in policy cost-benefit analysis?",opts:['Total government spending on a policy','Economic inefficiency when a market is not at equilibrium — value neither transferred nor created','Cost of implementation to bureaucracy','Loss of tax revenue due to evasion'],a:1,e:"Deadweight loss is the loss of economic surplus when a mutually beneficial transaction doesn't occur — caused by taxes, subsidies, price controls, or monopolies. Key for evaluating policy trade-offs."},
+  {q:"What is the difference between a 'policy output' and a 'policy outcome'?",opts:['No meaningful difference','Outputs are immediate deliverables (laws, spending); outcomes are actual social changes produced','Outcomes are measurable; outputs are not','Outputs = private sector; outcomes = public sector'],a:1,e:"Policy outputs are what a government directly delivers (laws, services). Policy outcomes are actual changes in society (e.g. reduced poverty rate). Evaluating outcomes is harder but more meaningful."},
+  {q:"'Regulatory capture' means:",opts:['A government takeover of a private company','When regulated industries gain disproportionate influence over their regulators','Environmental regulation of industrial polluters','The process of drafting technical regulations'],a:1,e:"Regulatory capture (Stigler, 1971): regulatory agencies act in the interest of the industries they regulate rather than the public — a major problem in finance, energy, and pharma regulation."},
+  {q:"France's 2019 'Grand débat national' was launched in response to:",opts:['Gilets Jaunes protests','Strikes against pension reform','Regional independence movements','European Parliament elections'],a:0,e:"The Grand débat national was Macron's response to the Gilets Jaunes (yellow vests) movement, which erupted in late 2018 against fuel taxes and economic inequality."},
+  {q:"'Universalism vs. targeting' in social policy refers to:",opts:['Whether benefits are available globally or nationally','Whether programmes are for all (universal) or means-tested to the poorest (targeted)','A choice between regulatory and market approaches','Allocation of foreign aid vs. domestic spending'],a:1,e:"A central welfare state debate: universal programmes build broader political support but cost more; targeted programmes reach those most in need but can stigmatise recipients and erode political coalitions."}
+]},
+'debate-skills':{title:'Debate & Rhetoric',tag:'Communication',icon:'fa-gavel',questions:[
+  {q:"What is the 'strawman' fallacy?",opts:['Refusing to engage with an argument','Misrepresenting an opponent\'s argument to make it easier to attack','Appealing to authority','Using emotional language'],a:1,e:"The strawman fallacy involves mischaracterising or exaggerating an opponent's position to make it easier to attack, rather than engaging with what they actually said."},
+  {q:"In Aristotle's rhetoric, 'ethos' refers to:",opts:['Appealing to emotion','Appealing to logic and evidence','Establishing the speaker\'s credibility and character','Using narrative and metaphor'],a:2,e:"Aristotle's three modes of persuasion: ethos (credibility/character), pathos (emotion), logos (logic/evidence). Effective political communication combines all three."},
+  {q:"'Burden of proof' in debate means:",opts:['The number of points a debater must make','The obligation on the party making a claim to provide evidence for it','The duty to respond to all arguments raised','A scoring system in parliamentary debate'],a:1,e:"Burden of proof (onus probandi): the party asserting a claim bears the responsibility to support it with evidence — relevant in both academic debate and political argumentation."},
+  {q:"What is an 'ad hominem' fallacy?",opts:['Attacking the argument rather than the person','Attacking the person making the argument rather than the argument itself','Appealing to the majority','Using circular reasoning'],a:1,e:"Ad hominem ('to the person') attacks the individual making an argument rather than addressing the argument itself — e.g. dismissing a climate scientist's data by attacking their character."},
+  {q:"A 'false dichotomy' means:",opts:['A debate with only two participants','Presenting only two options when more exist','A logical error in mathematical proofs','A diplomatic negotiation with no good outcomes'],a:1,e:"A false dichotomy presents only two options as if exhaustive when other possibilities exist — e.g. 'You\'re either with us or against us.' Very common in political discourse."},
+  {q:"In French academic tradition, 'l\'annonce du plan' means:",opts:['Reading the question aloud','Explicitly stating your argument structure at the outset','Summarising your conclusion before developing it','Referencing sources before the argument'],a:1,e:"L'annonce du plan: clearly stating your structure (e.g. 'Dans un premier temps… puis… enfin…') before developing each part — a fundamental Sciences Po and INSP exercise."},
+  {q:"'Godwin's Law' in political debate states:",opts:['Longer debates produce worse arguments','Online discussions eventually compare someone to Hitler, at which point useful debate ends','A rule against personal attacks','The first debater to cite statistics wins'],a:1,e:"Mike Godwin (1990): as any online argument grows, the probability of a Hitler/Nazi comparison approaches 1. In politics, invoking extreme historical analogies prematurely signals weak argumentation."},
+  {q:"The 'appeal to authority' fallacy occurs when:",opts:['An expert\'s opinion is cited as definitive proof when expertise is irrelevant or contested','Peer-reviewed evidence is cited in debate','Historical precedent is referenced','Statistics are used to support a claim'],a:0,e:"While expert opinion is often valid evidence, the fallacy occurs when authority is cited as definitive proof regardless of whether the person is actually an expert on that specific topic, or when authorities disagree."}
+]}
+};
+
+const INTERVIEWS={
+media:{label:'Media Internship',qs:[
+  {q:"Why political journalism specifically, rather than other areas of journalism?",tip:"Show genuine political passion + journalistic craft. Mention specific reporters or outlets you admire.",s:"Political journalism sits at the intersection of accountability and democracy — I'm drawn to it because it has direct civic stakes. I've followed journalists like [name] closely and want to develop rigorous source cultivation alongside analytical depth."},
+  {q:"Tell me about a recent political story you followed closely. What angle was underreported?",tip:"Demonstrate serious media consumption, critical thinking, and journalistic instinct. Go beyond headlines.",s:"I followed the Barnier censure vote closely. Most coverage focused on the political drama; the underreported angle was the constitutional precedent — the implications of 49.3 being used by a right-wing government without a majority were barely analysed."},
+  {q:"How do you verify information in a fast-moving political situation?",tip:"Structure your answer: primary sources first, cross-referencing, speed vs. accuracy trade-off.",s:"Hierarchy of sources: official statements and primary documents first, then on-record sources, then cross-referenced secondaries. In fast-moving situations, I'd rather be second and right than first and wrong — I'd flag uncertainty clearly rather than publish speculation."},
+  {q:"Pitch me a piece of political analysis you could write today.",tip:"Show your analytical mind. Be specific about angle, sources, and relevance. Pitch a real story.",s:"A piece on how France's successive PM appointments in 2024–25 expose a deeper constitutional problem: the 2000 quinquennat reform aligning the presidential and parliamentary terms was meant to end cohabitation, but the 2024 snap election proved the system can still produce ungovernable hung parliaments."}
+]},
+'think-tank':{label:'Think Tank Internship',qs:[
+  {q:"What policy area would you most want to research, and what's the key debate in that area right now?",tip:"Show depth, not breadth. Demonstrate familiarity with academic literature and current policy debates.",s:"European defence integration — specifically the tension between the EU's ReArm Europe ambitions (March 2025) and the interoperability/sovereignty constraints of member states. The key debate is whether 'strategic autonomy' is achievable without a formal EU defence authority."},
+  {q:"How would you approach writing a policy brief on a complex topic in 48 hours?",tip:"Show structured thinking: scoping, literature review, stakeholder mapping, clear recommendations.",s:"Hours 1–4: scope the question, identify the decision-maker audience. Hours 4–16: primary source review. Hours 16–36: draft — executive summary, problem, options, recommendation. Hours 36–48: review and sense-check. Throughout: one clear recommendation, not a list of concerns."},
+  {q:"What's the difference between academic research and policy-oriented research?",tip:"Acknowledge the rigour of both but explain the translation challenge. Show you understand real-world constraints.",s:"Academic research prioritises scholarly knowledge — it can be uncertain, hedged, and long-form. Policy research translates evidence into actionable recommendations for decision-makers with limited time. The challenge is maintaining intellectual rigour while being direct enough to be useful."},
+  {q:"Tell me about a policy you think has been misanalysed in public debate.",tip:"Show independent thought and comfort with complexity. Avoid simple partisan takes.",s:"France's 2023 pension reform. Public debate polarised around 'just vs unjust' — the substantive actuarial question of whether the reform actually solves long-term solvency was almost entirely absent, replaced by identity politics around fairness of the 49.3 procedure."}
+]},
+ngo:{label:'NGO Internship',qs:[
+  {q:"Why this organisation specifically? What do you know about our recent campaigns?",tip:"Do genuine research. Name a specific campaign, report, or advocacy win. Read their annual report.",s:"RSF's 2025 Press Freedom Index methodology update — incorporating digital surveillance metrics — shows the organisation is adapting to new threats. I want to contribute to that kind of methodological rigour in advocacy."},
+  {q:"How do you balance advocacy with maintaining credibility and impartiality?",tip:"Show you understand the tension. Advocacy and credibility aren't mutually exclusive but require rigour.",s:"The key is a clear distinction between documented fact and normative position. Amnesty's strength is that its reports are meticulously sourced — the advocacy follows from the evidence, not the other way around. That's the model I want to work within."},
+  {q:"Describe a human rights or social justice issue you've engaged with outside your studies.",tip:"Concrete example beats abstract commitment. Volunteering, writing, organising, even engaged citizenship counts.",s:"I followed the NGO response to the Sudan conflict closely, particularly the UNHCR's underfunding crisis. I wrote a comparative analysis of international responses to Sudan vs. Ukraine as a study in selective humanitarian attention."},
+  {q:"How would you communicate a complex human rights situation to a non-expert audience?",tip:"Show communications skill + respect for the audience's intelligence. Narrative beats jargon.",s:"Start with a human story, contextualise it in the systemic issue, then explain what change is being called for. Jargon-free language, concrete numbers, visual storytelling where possible. The goal is empathy plus understanding, not guilt."}
+]},
+government:{label:'Government / Parliamentary Internship',qs:[
+  {q:"Why a parliamentary office rather than a think tank or NGO?",tip:"Show you understand the specificity: proximity to power, direct policy impact, speed, political loyalty.",s:"Parliamentary offices are where research translates into decisions in real time. I want to experience that pressure — the tension between political imperatives and policy quality, the speed of the legislative cycle, the relationship between an elected official and their constituency."},
+  {q:"How do you handle confidential or politically sensitive information?",tip:"Discretion, professionalism, hierarchy. Show you understand the stakes completely.",s:"I understand political offices operate on trust and discretion. I would never discuss internal deliberations externally, follow strict protocols for sensitive documents, and always check with supervisors before sharing information. Breaching trust in this context is a career-ending mistake."},
+  {q:"Describe the current legislative agenda in France. What are the key dossiers?",tip:"Current awareness is essential. Mention 2–3 specific ongoing legislative or political dossiers.",s:"The 2025 budget under Bayrou is navigating a hung parliament without a censure majority. At EU level, the ReArm Europe package and the Draghi competitiveness agenda are dominating Brussels. In France, the post-Retailleau immigration amendments are in committee and the pension question hasn't gone away."},
+  {q:"A politician asks you to draft a speech for a policy you personally disagree with. What do you do?",tip:"Professionalism and understanding of the staff role. You serve the principal. But ethical limits matter.",s:"My role as a staffer is to serve the principal's political objectives effectively. I would write the best possible speech — drawing on the strongest arguments for that position. I would raise substantive concerns privately through appropriate channels if I believed the policy risked serious harm."}
+]},
+eu:{label:'EU / International Internship',qs:[
+  {q:"What is the current state of the EU's 'strategic autonomy' debate?",tip:"Show nuance: French and German perspectives differ; NATO vs EU autonomy tension is real. Don't be simplistic.",s:"ReArm Europe marks a watershed, but strategic autonomy remains contested: France champions it as an EU identity project, Poland and the Baltics prioritise NATO Article 5. The real question is whether EU defence investment complements or competes with NATO — the answer probably depends on US reliability."},
+  {q:"How do you explain the EU to a sceptical audience that finds it too technocratic?",tip:"Honest engagement with the critique, then make the positive case. Avoid Brussels jargon.",s:"The critique has real merit — too many decisions by unelected officials in incomprehensible legislation. My response: name what the EU actually delivers — 450 million people without a war between them, free movement, consumer protections, the world's most ambitious climate legislation. The question is how to democratise it, not whether to abolish it."},
+  {q:"What do you see as the EU's greatest challenge in the next 5 years?",tip:"Identify 1–2 specific, substantive challenges with depth. Avoid generic answers.",s:"The competitiveness gap with the US and China, as diagnosed by the Draghi Report. Europe over-regulates innovation and under-invests in R&D. Without addressing this, the EU risks becoming a regulatory superpower governing a declining economic bloc — with serious implications for funding the welfare states and defence Europeans want."},
+  {q:"Describe a situation where you worked across cultural or linguistic differences.",tip:"Concrete example. International environments require real cultural sensitivity.",s:"During [specific experience], I worked with colleagues from [countries] on [project]. I quickly learned that directness norms vary significantly — some cultures expect consensus-building before decisions, others expect direct challenge. I adapted by being explicit about process rather than assuming shared norms."}
+]}
+};
+
+const CVS={
+fr:`<div style="font-family:Georgia,serif;color:#1a1a1a;line-height:1.5"><h1 style="font-size:20px;border-bottom:2px solid #1a1a1a;padding-bottom:6px;margin-bottom:4px">SOLAL [NOM DE FAMILLE]</h1><p style="font-size:11px;color:#555;margin-bottom:16px">Paris, France · solal@email.fr · +33 6 XX XX XX XX · LinkedIn</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Formation</h2><div style="margin-bottom:8px"><strong>Sciences Po Paris</strong> — Master Affaires publiques <span style="float:right;font-size:11px;color:#555">2024–2026</span><br><span style="font-size:11px;color:#555">Mention très bien · Spécialité : Relations internationales &amp; Politique comparée</span></div><div style="margin-bottom:8px"><strong>Université Paris I Panthéon-Sorbonne</strong> — Licence Droit-Économie-Gestion <span style="float:right;font-size:11px;color:#555">2021–2024</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Expériences professionnelles</h2><div style="margin-bottom:8px"><strong>Stagiaire, IFRI</strong> <span style="float:right;font-size:11px;color:#555">Été 2025</span><br><span style="font-size:11px;color:#555">Rédaction de notes de synthèse sur les relations franco-allemandes · Veille géopolitique · Contribution au rapport sur la défense européenne</span></div><div style="margin-bottom:8px"><strong>Assistant parlementaire, Assemblée nationale</strong> <span style="float:right;font-size:11px;color:#555">Printemps 2025</span><br><span style="font-size:11px;color:#555">Suivi législatif · Préparation d'amendements · Organisation d'auditions</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Compétences &amp; Langues</h2><p style="font-size:11px"><strong>Langues :</strong> Français (natif) · Anglais (C2) · Allemand (B2) · Espagnol (B1)</p><p style="font-size:11px"><strong>Compétences :</strong> Analyse politique · Rédaction de synthèses · Veille stratégique · Excel/Stata · LaTeX</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Engagements</h2><p style="font-size:11px">Président du Bureau des relations internationales, Sciences Po · Délégué aux Conférences d'Ambassadeurs 2024</p></div>`,
+en:`<div style="font-family:Georgia,serif;color:#1a1a1a;line-height:1.5"><h1 style="font-size:20px;border-bottom:2px solid #1a1a1a;padding-bottom:6px;margin-bottom:4px">SOLAL [SURNAME]</h1><p style="font-size:11px;color:#555;margin-bottom:16px">Paris, France · solal@email.fr · +33 6 XX XX XX XX · linkedin.com/in/solal</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Education</h2><div style="margin-bottom:8px"><strong>Sciences Po Paris</strong> — MSc Public Affairs, International Track <span style="float:right;font-size:11px;color:#555">2024–2026</span><br><span style="font-size:11px;color:#555">Specialisation: International Relations &amp; Comparative Politics · GPA: 16/20</span></div><div style="margin-bottom:8px"><strong>Paris I Panthéon-Sorbonne</strong> — BA Law, Economics &amp; Political Science <span style="float:right;font-size:11px;color:#555">2021–2024</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Experience</h2><div style="margin-bottom:8px"><strong>Research Intern · IFRI, Paris</strong> <span style="float:right;font-size:11px;color:#555">Summer 2025</span><br><span style="font-size:11px;color:#555">Policy briefs on EU defence integration · Geopolitical monitoring · Contributed to European strategic autonomy report</span></div><div style="margin-bottom:8px"><strong>Parliamentary Assistant · Assemblée Nationale</strong> <span style="float:right;font-size:11px;color:#555">Spring 2025</span><br><span style="font-size:11px;color:#555">Legislative tracking · Drafted amendments · Organised committee hearings</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Skills &amp; Languages</h2><p style="font-size:11px"><strong>Languages:</strong> French (native) · English (C2/fluent) · German (B2) · Spanish (B1)</p><p style="font-size:11px"><strong>Skills:</strong> Political analysis · Policy writing · Stata/R · Academic research · Public speaking</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Engagement</h2><p style="font-size:11px">President, International Affairs Association, Sciences Po · Delegate, Ambassadors' Conference 2024</p></div>`,
+political:`<div style="font-family:Georgia,serif;color:#1a1a1a;line-height:1.5"><h1 style="font-size:20px;border-bottom:2px solid #1a1a1a;padding-bottom:6px;margin-bottom:4px">SOLAL [NOM]</h1><p style="font-size:11px;color:#555;margin-bottom:4px">Étudiant en Affaires publiques · Sciences Po Paris</p><p style="font-size:11px;color:#555;margin-bottom:12px">solal@email.fr · +33 6 XX XX XX XX</p><p style="font-size:11px;background:#f5f5f5;padding:8px;margin-bottom:12px"><em>Étudiant passionné par les politiques publiques et la diplomatie, cherchant à contribuer à [organisation] dans le cadre d'un stage de [durée] à partir de [date].</em></p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Centres d'intérêt politiques</h2><p style="font-size:11px">Relations internationales · Politique européenne · Défense et sécurité · Droits fondamentaux · Journalisme politique</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Formation</h2><div style="margin-bottom:8px"><strong>Sciences Po Paris</strong> — Master Affaires publiques <span style="float:right;font-size:11px;color:#555">2024–2026</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Expériences</h2><div style="margin-bottom:8px"><strong>[Expérience 1]</strong> · [Organisation] <span style="float:right;font-size:11px;color:#555">[Date]</span><br><span style="font-size:11px;color:#555">[Description des missions principales]</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Langues</h2><p style="font-size:11px">Français (natif) · Anglais (C2) · Allemand (B2)</p></div>`,
+research:`<div style="font-family:Georgia,serif;color:#1a1a1a;line-height:1.5"><h1 style="font-size:20px;border-bottom:2px solid #1a1a1a;padding-bottom:6px;margin-bottom:4px">SOLAL [SURNAME]</h1><p style="font-size:11px;color:#555;margin-bottom:16px">Research Profile · solal@email.fr · ResearchGate / Academia.edu</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Research Interests</h2><p style="font-size:11px">European Security &amp; Defence · French Foreign Policy · Democratic Backsliding · Transatlantic Relations · Political Methodology</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Academic Background</h2><div style="margin-bottom:8px"><strong>Sciences Po Paris</strong> — MSc Public Affairs, Research Track <span style="float:right;font-size:11px;color:#555">2024–2026</span><br><span style="font-size:11px;color:#555">Thesis: [Title] · Supervisor: Prof. [Name]</span></div><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Publications &amp; Working Papers</h2><p style="font-size:11px;margin-bottom:6px">[Author], '[Title]', <em>[Journal/Working Paper Series]</em>, [Year].</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Methods</h2><p style="font-size:11px">Qualitative (process tracing, elite interviews, discourse analysis) · Quantitative (Stata, R, regression) · Mixed methods</p><h2 style="font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #ccc;margin:12px 0 6px">Languages</h2><p style="font-size:11px">French (native) · English (C2) · German (reading) · Spanish (B1)</p></div>`
+};
+
+const READING={
+  'Political Theory & Philosophy':[
+    {t:"The Social Contract",a:"Jean-Jacques Rousseau (1762)",n:"Foundation of French republican thought.",tag:"Theory",tc:"#a882d4"},
+    {t:"A Theory of Justice",a:"John Rawls (1971)",n:"Most important work of liberal political philosophy of the 20th century.",tag:"Theory",tc:"#a882d4"},
+    {t:"The Origins of Totalitarianism",a:"Hannah Arendt (1951)",n:"Essential for understanding authoritarianism and the 20th century.",tag:"Theory",tc:"#a882d4"},
+    {t:"L'Esprit des Lois",a:"Montesquieu (1748)",n:"Foundational to separation of powers and modern constitutionalism.",tag:"Theory",tc:"#a882d4"}
+  ],
+  'French Politics & Institutions':[
+    {t:"La Ve République",a:"Olivier Duhamel",n:"The clearest guide to French constitutional institutions — start here.",tag:"France",tc:"#c9a84c"},
+    {t:"Le système politique français",a:"Bastien François",n:"Comprehensive academic overview of French political institutions.",tag:"France",tc:"#c9a84c"},
+    {t:"La France en crise(s)",a:"Pascal Perrineau (2024)",n:"Analysis of France's current political fragmentation and the 2024 crisis.",tag:"Current",tc:"#d47e7e"}
+  ],
+  'International Relations':[
+    {t:"Politics Among Nations",a:"Hans Morgenthau (1948)",n:"The foundational text of Realism — essential for IR theory.",tag:"IR Theory",tc:"#74c48a"},
+    {t:"The Clash of Civilizations",a:"Samuel Huntington (1996)",n:"Controversial but essential. Read critically.",tag:"IR Theory",tc:"#74c48a"},
+    {t:"Bound to Lead",a:"Joseph Nye (1990)",n:"Origin of 'soft power' — central concept for French and EU diplomacy.",tag:"IR Theory",tc:"#74c48a"},
+    {t:"Le Rapport Draghi sur la compétitivité européenne",a:"Mario Draghi / European Commission (2024)",n:"The defining EU policy document of 2024–25. Essential reading.",tag:"Current",tc:"#d47e7e"}
+  ],
+  'Career & Communication':[
+    {t:"How to Write a Good Policy Brief",a:"OECD Policy Primer",n:"Practical guide used by Brussels and Paris institutions — free online.",tag:"Skills",tc:"#7eb8d4"},
+    {t:"The Economist Style Guide",a:"The Economist",n:"Industry standard for clear, precise political writing.",tag:"Skills",tc:"#7eb8d4"},
+    {t:"Comment réussir à Sciences Po",a:"Divers auteurs",n:"Practical tips for the Sciences Po oral examination and written format.",tag:"Skills",tc:"#7eb8d4"}
+  ]
+};
+
+// ── STATE ──────────────────────────────────────────────────
+const S={
+  orgs:[], contacts:[], quizScores:{},
+  quiz:null, quizType:null, quizIdx:0, quizAnswers:[],
+  ivType:null, ivIdx:0,
+  editOrgId:null, editConId:null,
+  checklist:[]
+};
+
+// ── INIT ──────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  S.orgs=JSON.parse(localStorage.getItem('orgs3'))||DORGS;
+  S.contacts=JSON.parse(localStorage.getItem('cons3'))||DCONT;
+  S.quizScores=JSON.parse(localStorage.getItem('qsc3'))||{};
+  S.checklist=JSON.parse(localStorage.getItem('chk3'))||[
+    {id:1,label:'Update CV',done:false},{id:2,label:'Write cover letter template',done:false},
+    {id:3,label:'Research IFRI internship requirements',done:false},{id:4,label:'Email Marie Martin (IFRI follow-up)',done:false},
+    {id:5,label:'Apply to Quai d\'Orsay (deadline May 1)',done:false},{id:6,label:'Apply to Assemblée Nationale (deadline June 1)',done:false},
+    {id:7,label:'Request recommendation letter from Sciences Po',done:false},{id:8,label:'Complete all 6 quizzes',done:false}
+  ];
+  renderStats(); renderOrgs(); renderContacts(); renderQuizGrid(); renderSkills(); renderReading();
+  document.getElementById('org-form').addEventListener('submit',handleOrgSubmit);
+  document.getElementById('contact-form').addEventListener('submit',handleContactSubmit);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrgModal();closeContactModal();closeQuizModal();}});
+});
+
+function save(){
+  localStorage.setItem('orgs3',JSON.stringify(S.orgs));
+  localStorage.setItem('cons3',JSON.stringify(S.contacts));
+  localStorage.setItem('qsc3',JSON.stringify(S.quizScores));
+  localStorage.setItem('chk3',JSON.stringify(S.checklist));
+}
+
+// ── NAV ───────────────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(id==='deadlines')renderDeadlines();
+  if(id==='skills')renderSkills();
+}
+
+// ── STATS ─────────────────────────────────────────────────
+function renderStats(){
+  const t=S.orgs.length, ap=S.orgs.filter(o=>o.status!=='pending').length,
+        iv=S.orgs.filter(o=>['interview','offer'].includes(o.status)).length, c=S.contacts.length;
+  document.getElementById('stats').innerHTML=`
+    <div class="sc"><span class="sn">${t}</span><div class="sl">Organizations tracked</div></div>
+    <div class="sc"><span class="sn">${ap}</span><div class="sl">Applications sent</div></div>
+    <div class="sc"><span class="sn">${iv}</span><div class="sl">Interviews / Offers</div></div>
+    <div class="sc"><span class="sn">${c}</span><div class="sl">Network contacts</div></div>`;
+}
+
+// ── ORGS ──────────────────────────────────────────────────
+function renderOrgs(){
+  const tf=document.getElementById('tf').value, sf=document.getElementById('sf').value,
+        sof=document.getElementById('sof').value, q=document.getElementById('si').value.toLowerCase();
+  let orgs=S.orgs.filter(o=>(tf==='all'||o.type===tf)&&(sf==='all'||o.status===sf)&&
+    (q===''||o.name.toLowerCase().includes(q)||o.description.toLowerCase().includes(q)));
+  if(sof==='name')orgs.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sof==='deadline')orgs.sort((a,b)=>(!a.deadline?1:!b.deadline?-1:new Date(a.deadline)-new Date(b.deadline)));
+  else if(sof==='favorite')orgs.sort((a,b)=>(b.favorite?1:0)-(a.favorite?1:0));
+  const el=document.getElementById('orgs');
+  if(!orgs.length){el.innerHTML='<div class="empty" style="grid-column:1/-1"><i class="fas fa-search"></i><p>No organizations match your filters.</p></div>';return;}
+  el.innerHTML=orgs.map(o=>{
+    const dh=o.deadline?(()=>{
+      const d=Math.ceil((new Date(o.deadline)-new Date())/86400000);
+      const cl=d<0?'dlok':d<=7?'dl':d<=30?'dl':'dlok';
+      const lb=d<0?`Passed ${Math.abs(d)}d ago`:d===0?'Due TODAY':`${d}d left`;
+      return `<span class="${cl}"><i class="fas fa-calendar-alt"></i> ${lb}: ${new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span>`;
+    })():'';
+    const sc=`status-${o.status}`;
+    const si2=o.status==='pending'?'○':o.status==='applied'?'◉':o.status==='interview'?'◈':o.status==='offer'?'★':'✕';
+    return `<div class="card">
+      <div class="och"><div class="on">${o.name}</div><button class="fb${o.favorite?' active':''}" onclick="toggleFav('${o.id}')" title="Favourite"><i class="fas fa-star"></i></button></div>
+      <div class="om"><span class="tb tb-${o.type}">${o.type.replace('-',' ')}</span><span class="ct">${o.country}</span>${dh}</div>
+      <div class="od">${o.description}</div>
+      <div class="of">
+        <span class="sb ${sc}" onclick="cycleStatus('${o.id}')" title="Click to cycle status">${si2} ${o.status}</span>
+        <div class="oa">
+          <button class="btn bgh bs" onclick="toggleNotes('${o.id}')" title="Notes"><i class="fas fa-sticky-note"></i></button>
+          ${o.website?`<a class="btn bo bs" href="${o.website}" target="_blank" rel="noopener" title="Visit"><i class="fas fa-external-link-alt"></i></a>`:''}
+          <button class="btn bgh bs" onclick="editOrg('${o.id}')" title="Edit"><i class="fas fa-edit"></i></button>
+          <button class="btn bd bs" onclick="deleteOrg('${o.id}')" title="Delete"><i class="fas fa-trash"></i></button>
         </div>
-
-        <!-- Internship Tracker Tab -->
-        <div id="tracker" class="tab-content active">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h2>Internship Tracker</h2>
-                <div>
-                    <button class="btn btn-secondary" style="margin-right: 0.5rem;" onclick="openAddOrgModal()">
-                        <i class="fas fa-plus"></i> Add Organization
-                    </button>
-                    <button class="btn btn-secondary" onclick="exportData()">
-                        <i class="fas fa-file-export"></i> Export
-                    </button>
-                </div>
-            </div>
-
-            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                <select id="type-filter" onchange="filterOrgs()" style="padding: 0.5rem; border-radius: 6px; border: 1px solid rgb(var(--border));">
-                    <option value="all">All Types</option>
-                    <option value="media">Media</option>
-                    <option value="think-tank">Think Tanks</option>
-                    <option value="ngo">NGOs</option>
-                    <option value="government">Government</option>
-                </select>
-                <select id="status-filter" onchange="filterOrgs()" style="padding: 0.5rem; border-radius: 6px; border: 1px solid rgb(var(--border));">
-                    <option value="all">All Statuses</option>
-                    <option value="pending">Pending</option>
-                    <option value="applied">Applied</option>
-                    <option value="rejected">Rejected</option>
-                </select>
-                <input type="text" id="search-input" placeholder="Search..." onkeyup="searchOrgs()" style="padding: 0.5rem; border-radius: 6px; border: 1px solid rgb(var(--border)); flex: 1; min-width: 200px;">
-            </div>
-
-            <div id="org-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;"></div>
-        </div>
-
-        <!-- Political Skill Quizzes Tab -->
-        <div id="quizzes" class="tab-content">
-            <h2>Political Skill Quizzes</h2>
-            <p>Test and improve your political knowledge and skills</p>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-                <div class="card" onclick="startQuiz('current-events')">
-                    <h3>Current Events</h3>
-                    <p>Test your knowledge of recent political events (2026)</p>
-                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="status-badge status-pending">5 Questions</span>
-                        <i class="fas fa-newspaper"></i>
-                    </div>
-                </div>
-
-                <div class="card" onclick="startQuiz('political-theory')">
-                    <h3>Political Theory</h3>
-                    <p>Master the foundations of political philosophy</p>
-                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="status-badge status-pending">10 Questions</span>
-                        <i class="fas fa-book"></i>
-                    </div>
-                </div>
-
-                <div class="card" onclick="startQuiz('debate-skills')">
-                    <h3>Debate Skills</h3>
-                    <p>Practice constructing and refuting arguments</p>
-                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="status-badge status-pending">8 Questions</span>
-                        <i class="fas fa-gavel"></i>
-                    </div>
-                </div>
-
-                <div class="card" onclick="startQuiz('public-speaking')">
-                    <h3>Public Speaking</h3>
-                    <p>Improve your rhetoric and presentation skills</p>
-                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="status-badge status-pending">7 Questions</span>
-                        <i class="fas fa-microphone"></i>
-                    </div>
-                </div>
-
-                <div class="card" onclick="startQuiz('policy-analysis')">
-                    <h3>Policy Analysis</h3>
-                    <p>Learn to analyze and compare policy proposals</p>
-                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="status-badge status-pending">6 Questions</span>
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                </div>
-
-                <div class="card" onclick="startQuiz('international-relations')">
-                    <h3>International Relations</h3>
-                    <p>Test your knowledge of global politics and diplomacy</p>
-                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="status-badge status-pending">9 Questions</span>
-                        <i class="fas fa-globe"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Networking Tab -->
-        <div id="networking" class="tab-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h2>Networking Contacts</h2>
-                <button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="openAddContactModal()">
-                    <i class="fas fa-user-plus"></i> Add Contact
-                </button>
-            </div>
-
-            <input type="text" id="contact-search" placeholder="Search contacts..." onkeyup="searchContacts()" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border-radius: 6px; border: 1px solid rgb(var(--border));">
-
-            <div id="contacts-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;"></div>
-        </div>
-
-        <!-- CV Builder Tab -->
-        <div id="cv-builder" class="tab-content">
-            <h2>CV Builder</h2>
-            <p>Create professional CVs for your applications</p>
-
-            <div style="display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap;">
-                <button class="btn btn-secondary" onclick="loadCvTemplate('fr')">
-                    <i class="fas fa-file-alt"></i> French CV Template
-                </button>
-                <button class="btn btn-secondary" onclick="loadCvTemplate('en')">
-                    <i class="fas fa-file-alt"></i> English CV Template
-                </button>
-                <button class="btn btn-secondary" onclick="loadCvTemplate('political')">
-                    <i class="fas fa-landmark"></i> Political CV Template
-                </button>
-            </div>
-
-            <div class="card" style="min-height: 400px;">
-                <h3>Your CV Preview</h3>
-                <div id="cv-preview" style="min-height: 300px; border: 1px dashed rgb(var(--border)); padding: 1rem; border-radius: 6px; background: rgba(var(--primary), 0.02);">
-                    <p style="color: rgb(var(--text-muted));">Select a template to begin</p>
-                </div>
-                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
-                    <button class="btn btn-primary" onclick="exportCv()">
-                        <i class="fas fa-file-export"></i> Export CV
-                    </button>
-                    <button class="btn btn-secondary" onclick="editCv()">
-                        <i class="fas fa-edit"></i> Edit CV
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Interview Simulator Tab -->
-        <div id="interviews" class="tab-content">
-            <h2>Interview Simulator</h2>
-            <p>Practice common interview questions for political internships</p>
-
-            <div style="display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap;">
-                <button class="btn btn-secondary" onclick="startInterview('media')">
-                    <i class="fas fa-newspaper"></i> Media Internship
-                </button>
-                <button class="btn btn-secondary" onclick="startInterview('think-tank')">
-                    <i class="fas fa-brain"></i> Think Tank Internship
-                </button>
-                <button class="btn btn-secondary" onclick="startInterview('ngo')">
-                    <i class="fas fa-hands-helping"></i> NGO Internship
-                </button>
-                <button class="btn btn-secondary" onclick="startInterview('government')">
-                    <i class="fas fa-landmark"></i> Government Internship
-                </button>
-            </div>
-
-            <div id="interview-container" class="card" style="display: none; min-height: 300px;">
-                <div id="interview-question" style="font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600;"></div>
-                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
-                    <button class="btn btn-primary" id="interview-record" onclick="toggleRecording()">
-                        <i class="fas fa-microphone"></i> Record Answer
-                    </button>
-                    <button class="btn btn-secondary" onclick="nextInterviewQuestion()">
-                        <i class="fas fa-arrow-right"></i> Next Question
-                    </button>
-                </div>
-                <div style="background: rgba(var(--primary), 0.1); padding: 1rem; border-radius: 6px;">
-                    <h4>Your Answer Notes</h4>
-                    <textarea id="interview-notes" style="width: 100%; min-height: 100px; border: 1px solid rgb(var(--border)); border-radius: 4px; padding: 0.5rem; margin-top: 0.5rem;"></textarea>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <h4>Sample Strong Answer</h4>
-                    <div id="interview-sample" style="background: rgba(var(--success), 0.1); padding: 1rem; border-radius: 6px; font-style: italic;"></div>
-                </div>
-            </div>
-
-            <div id="interview-results" style="display: none; text-align: center; margin: 2rem 0;">
-                <div style="font-size: 2.5rem; font-weight: 700; color: rgba(var(--primary)); margin-bottom: 1rem;" id="interview-score">85%</div>
-                <div style="font-size: 1.2rem; margin-bottom: 1rem;" id="interview-feedback">Great job! You demonstrated strong knowledge and clear communication.</div>
-                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
-                    <button class="btn btn-primary" onclick="restartInterview()">
-                        <i class="fas fa-redo"></i> Try Again
-                    </button>
-                    <button class="btn btn-secondary" onclick="shareInterviewResults()">
-                        <i class="fas fa-share-alt"></i> Share Results
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Modals -->
-        <div id="org-modal" class="modal">
-            <div class="modal-content">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h2 id="org-modal-title">Add Organization</h2>
-                    <button onclick="closeOrgModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
-                </div>
-                <form id="org-form">
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Organization Name</label>
-                        <input type="text" id="org-name" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Type</label>
-                        <select id="org-type" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                            <option value="">Select type...</option>
-                            <option value="media">Media</option>
-                            <option value="think-tank">Think Tank</option>
-                            <option value="ngo">NGO</option>
-                            <option value="government">Government</option>
-                            <option value="international">International</option>
-                        </select>
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Country</label>
-                        <input type="text" id="org-country" value="France" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Description</label>
-                        <textarea id="org-description" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px; min-height: 100px;"></textarea>
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Website</label>
-                        <input type="url" id="org-website" placeholder="https://" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Application Deadline (optional)</label>
-                        <input type="date" id="org-deadline" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
-                        <button type="button" class="btn btn-secondary" onclick="closeOrgModal()">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Add Organization</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <div id="contact-modal" class="modal">
-            <div class="modal-content">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h2>Add Contact</h2>
-                    <button onclick="closeContactModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
-                </div>
-                <form id="contact-form">
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Name</label>
-                        <input type="text" id="contact-name" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Organization</label>
-                        <input type="text" id="contact-org" required style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Position</label>
-                        <input type="text" id="contact-position" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
-                        <input type="email" id="contact-email" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Phone</label>
-                        <input type="tel" id="contact-phone" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px;">
-                    </div>
-                    <div style="margin-bottom: 1rem;">
-                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Notes</label>
-                        <textarea id="contact-notes" style="width: 100%; padding: 0.75rem; border: 1px solid rgb(var(--border)); border-radius: 6px; min-height: 100px;"></textarea>
-                    </div>
-                    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
-                        <button type="button" class="btn btn-secondary" onclick="closeContactModal()">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Add Contact</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <div id="quiz-modal" class="modal">
-            <div class="modal-content" style="max-width: 800px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h2 id="quiz-modal-title">Quiz</h2>
-                    <button onclick="closeQuizModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
-                </div>
-
-                <div id="quiz-content">
-                    <div style="margin-bottom: 1.5rem;">
-                        <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem;" id="quiz-question"></div>
-                        <div style="font-size: 0.9rem; color: rgb(var(--text-muted)); margin-bottom: 1rem;" id="quiz-meta"></div>
-                    </div>
-
-                    <div id="quiz-options" style="margin-bottom: 2rem;"></div>
-
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="quiz-progress"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
-                        <button class="btn btn-secondary" id="quiz-prev" onclick="prevQuizQuestion()" disabled>Previous</button>
-                        <button class="btn btn-primary" id="quiz-next" onclick="nextQuizQuestion()">Next</button>
-                    </div>
-                </div>
-
-                <div id="quiz-results" style="display: none; text-align: center;">
-                    <div style="font-size: 2.5rem; font-weight: 700; color: rgba(var(--primary)); margin-bottom: 1rem;" id="quiz-score"></div>
-                    <div style="font-size: 1.2rem; margin-bottom: 2rem;" id="quiz-feedback"></div>
-
-                    <div style="text-align: left; margin-bottom: 2rem;" id="quiz-details"></div>
-
-                    <div style="display: flex; justify-content: center; gap: 1rem;">
-                        <button class="btn btn-primary" onclick="restartQuiz()">Take Again</button>
-                        <button class="btn btn-secondary" onclick="closeQuizModal()">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="toast" class="toast"></div>
-
-        <div class="install-prompt" id="installPrompt">
-            <div>
-                <strong>Install the App</strong>
-                <p>Get offline access and quick loading.</p>
-            </div>
-            <button id="installButton" class="btn btn-primary">Install</button>
-            <button onclick="document.getElementById('installPrompt').classList.add('hidden')" class="btn btn-secondary">Later</button>
-        </div>
-
-        <!-- Embedded Service Worker -->
-        <script id="sw-template">
-        const CACHE_NAME = 'politics-hub-v2';
-        const urlsToCache = [
-            '/',
-            'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
-            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
-        ];
-
-        self.addEventListener('install', event => {
-            event.waitUntil(
-                caches.open(CACHE_NAME)
-                    .then(cache => cache.addAll(urlsToCache))
-            );
-        });
-
-        self.addEventListener('fetch', event => {
-            event.respondWith(
-                caches.match(event.request)
-                    .then(response => response || fetch(event.request))
-            );
-        });
-        </script>
-
-        <!-- Main App Script -->
-        <script>
-        // App State
-        const appState = {
-            organizations: [],
-            contacts: [],
-            currentQuiz: null,
-            currentQuizType: null,
-            currentQuestionIndex: 0,
-            quizAnswers: [],
-            currentInterview: null,
-            currentInterviewType: null,
-            currentInterviewIndex: 0,
-            interviewAnswers: [],
-            darkMode: false
-        };
-
-        // Sample Data
-        const sampleOrganizations = [
-            {
-                id: 'nyt',
-                name: 'The New York Times',
-                type: 'media',
-                country: 'USA',
-                description: 'Global newspaper with legendary political coverage. Ideal for aspiring journalists.',
-                website: 'https://www.nytimes.com',
-                status: 'pending',
-                favorite: false,
-                notes: '',
-                deadline: null
-            },
-            {
-                id: 'le-monde',
-                name: 'Le Monde',
-                type: 'media',
-                country: 'France',
-                description: "France's newspaper of record with strong political analysis and investigative journalism.",
-                website: 'https://www.lemonde.fr',
-                status: 'pending',
-                favorite: false,
-                notes: '',
-                deadline: null
-            },
-            {
-                id: 'ifri',
-                name: 'IFRI',
-                type: 'think-tank',
-                country: 'France',
-                description: 'French think tank specializing in international relations and geopolitical research.',
-                website: 'https://www.ifri.org',
-                status: 'pending',
-                favorite: false,
-                notes: '',
-                deadline: null
-            },
-            {
-                id: 'amnesty',
-                name: 'Amnesty International France',
-                type: 'ngo',
-                country: 'France',
-                description: 'Human rights NGO focused on advocacy and research on global human rights issues.',
-                website: 'https://www.amnesty.fr',
-                status: 'pending',
-                favorite: false,
-                notes: '',
-                deadline: null
-            },
-            {
-                id: 'assemblee-nationale',
-                name: 'Assemblée Nationale',
-                type: 'government',
-                country: 'France',
-                description: 'French National Assembly offering internships in parliamentary offices.',
-                website: 'https://www.assemblee-nationale.fr',
-                status: 'pending',
-                favorite: false,
-                notes: '',
-                deadline: '2026-06-15'
-            }
-        ];
-
-        const sampleContacts = [
-            {
-                id: 'contact-1',
-                name: 'Jean Dupont',
-                organization: 'Le Monde',
-                position: 'Political Editor',
-                email: 'jean.dupont@lemonde.fr',
-                phone: '+33 1 44 88 99 00',
-                notes: 'Met at journalism conference. Interested in my political analysis skills.'
-            },
-            {
-                id: 'contact-2',
-                name: 'Marie Martin',
-                organization: 'IFRI',
-                position: 'Research Fellow',
-                email: 'm.martin@ifri.org',
-                phone: '+33 1 40 61 60 00',
-                notes: 'Discussed potential research internship. Follow up in May.'
-            }
-        ];
-
-        // Political Theory Questions (100+ questions)
-        const politicalTheoryQuestions = [
-            {
-                question: "Which philosopher is most associated with the 'social contract' theory?",
-                options: ["John Locke", "Karl Marx", "Jean-Jacques Rousseau", "Thomas Hobbes"],
-                answer: 2,
-                explanation: "Rousseau's 'The Social Contract' (1762) explores collective agreements for security and common good, though Hobbes and Locke also contributed to social contract theory."
-            },
-            {
-                question: "What is the primary focus of Marxist theory?",
-                options: [
-                    "Class struggle and economic systems",
-                    "Individual liberties",
-                    "Religious governance",
-                    "Environmental conservation"
-                ],
-                answer: 0,
-                explanation: "Marxist theory analyzes how economic systems shape society through class struggle between the bourgeoisie and proletariat."
-            },
-            {
-                question: "Which of these is NOT a branch of government in the separation of powers model?",
-                options: ["Executive", "Legislative", "Judicial", "Media"],
-                answer: 3,
-                explanation: "The separation of powers model divides government into Executive, Legislative, and Judicial branches. Media is not a formal branch."
-            },
-            {
-                question: "What does 'sovereignty' mean in political theory?",
-                options: [
-                    "The right of a state to govern itself without interference",
-                    "A system of government by religious leaders",
-                    "The process of electing representatives",
-                    "A form of direct democracy"
-                ],
-                answer: 0,
-                explanation: "Sovereignty refers to the supreme authority of a state to govern itself without external interference, as articulated by Jean Bodin."
-            },
-            {
-                question: "Which document is considered the foundation of modern constitutional democracy?",
-                options: [
-                    "The Magna Carta",
-                    "The Communist Manifesto",
-                    "The Art of War",
-                    "The Prince"
-                ],
-                answer: 0,
-                explanation: "The Magna Carta (1215) established the principle that everyone, including the king, was subject to the law."
-            },
-            {
-                question: "What is 'pluralism' in political science?",
-                options: [
-                    "A system where power is shared among multiple groups",
-                    "A form of authoritarian government",
-                    "A single-party political system",
-                    "A religious governance model"
-                ],
-                answer: 0,
-                explanation: "Pluralism refers to power being distributed among various groups rather than concentrated in a single entity."
-            },
-            {
-                question: "Which political ideology advocates for minimal government intervention in the economy?",
-                options: ["Socialism", "Fascism", "Liberalism", "Communism"],
-                answer: 2,
-                explanation: "Classical liberalism advocates for minimal government intervention, emphasizing free markets and individual liberty."
-            },
-            {
-                question: "What is the main characteristic of a 'unitary state'?",
-                options: [
-                    "Power is concentrated in a single central government",
-                    "Power is divided between state and federal governments",
-                    "Power is held by religious authorities",
-                    "Power is shared among multiple independent states"
-                ],
-                answer: 0,
-                explanation: "A unitary state has a constitutionally centralized government where most power resides in a single central authority."
-            },
-            {
-                question: "Which philosopher is most associated with the concept of 'utilitarianism'?",
-                options: [
-                    "Immanuel Kant",
-                    "John Stuart Mill",
-                    "Niccolò Machiavelli",
-                    "Jean-Paul Sartre"
-                ],
-                answer: 1,
-                explanation: "John Stuart Mill expanded on Jeremy Bentham's utilitarianism, emphasizing quality over quantity of pleasure."
-            },
-            {
-                question: "What does 'checks and balances' refer to in government?",
-                options: [
-                    "A system where each branch of government can limit the powers of the others",
-                    "A financial accounting system",
-                    "A method of electing representatives",
-                    "A judicial review process"
-                ],
-                answer: 0,
-                explanation: "'Checks and balances' refers to the system where each branch of government can limit the powers of the other branches."
-            },
-            {
-                question: "Which of these is an example of 'direct democracy'?",
-                options: [
-                    "Representatives voting in parliament",
-                    "Citizens voting on laws via referendum",
-                    "A monarch making decisions",
-                    "Judges interpreting laws"
-                ],
-                answer: 1,
-                explanation: "Direct democracy involves citizens voting directly on laws and policies rather than electing representatives."
-            },
-            {
-                question: "What is 'populism' in political terms?",
-                options: [
-                    "A political approach that appeals to ordinary people against the elite",
-                    "A system where only the wealthy can vote",
-                    "A form of government by religious leaders",
-                    "A political theory emphasizing individual rights above all"
-                ],
-                answer: 0,
-                explanation: "Populism claims to represent 'the people' against a corrupt or self-serving elite."
-            },
-            {
-                question: "Which document begins with 'We the People'?",
-                options: [
-                    "The U.S. Constitution",
-                    "The Declaration of Independence",
-                    "The Magna Carta",
-                    "The Universal Declaration of Human Rights"
-                ],
-                answer: 0,
-                explanation: "The U.S. Constitution begins with 'We the People,' establishing popular sovereignty."
-            },
-            {
-                question: "What is the primary role of the judiciary in most democratic systems?",
-                options: [
-                    "To interpret laws and ensure they comply with the constitution",
-                    "To create new laws",
-                    "To enforce laws",
-                    "To manage the economy"
-                ],
-                answer: 0,
-                explanation: "The judiciary interprets laws and determines their constitutionality, acting as a check on other branches."
-            },
-            {
-                question: "Which political system is characterized by single-party rule and state control of the economy?",
-                options: ["Capitalism", "Socialism", "Communism", "Fascism"],
-                answer: 2,
-                explanation: "Communism aims for a classless society through collective ownership of production and single-party rule."
-            },
-            {
-                question: "What is 'federalism'?",
-                options: [
-                    "A system where power is divided between central and regional governments",
-                    "A form of direct democracy",
-                    "A system where all power is centralized",
-                    "A religious governance model"
-                ],
-                answer: 0,
-                explanation: "Federalism divides power between central and regional governments, as seen in the U.S. and Germany."
-            },
-            {
-                question: "Which of these is NOT a characteristic of democracy?",
-                options: [
-                    "Free and fair elections",
-                    "Freedom of speech",
-                    "Rule by a single hereditary leader",
-                    "Separation of powers"
-                ],
-                answer: 2,
-                explanation: "Rule by a single hereditary leader (monarchy) is not a characteristic of democracy."
-            },
-            {
-                question: "What is 'civil society' in political terms?",
-                options: [
-                    "The arena of voluntary collective action around shared interests",
-                    "The government bureaucracy",
-                    "The military and police forces",
-                    "The economic system of a country"
-                ],
-                answer: 0,
-                explanation: "Civil society includes NGOs, community groups, and organizations that give voice to citizens' concerns."
-            },
-            {
-                question: "Which political thinker wrote 'The Prince'?",
-                options: [
-                    "Niccolò Machiavelli",
-                    "Thomas More",
-                    "John Locke",
-                    "Jean-Jacques Rousseau"
-                ],
-                answer: 0,
-                explanation: "Machiavelli's 'The Prince' (1532) examines how to acquire and maintain political power."
-            },
-            {
-                question: "What is 'libertarianism'?",
-                options: [
-                    "A political philosophy that advocates for maximum individual liberty and minimal state intervention",
-                    "A form of collective ownership of property",
-                    "A system where the state controls all aspects of life",
-                    "A religious political movement"
-                ],
-                answer: 0,
-                explanation: "Libertarianism upholds individual liberty as its primary value, advocating for minimal state intervention."
-            },
-            {
-                question: "What is the main difference between liberalism and conservatism?",
-                options: [
-                    "Liberals emphasize individual rights and social change, conservatives emphasize tradition and stability",
-                    "Liberals support monarchy, conservatives support democracy",
-                    "Liberals believe in state control of the economy, conservatives believe in free markets",
-                    "Liberals are religious, conservatives are secular"
-                ],
-                answer: 0,
-                explanation: "Liberalism emphasizes individual rights and social progress, while conservatism emphasizes tradition and gradual change."
-            },
-            {
-                question: "Which political ideology emphasizes collective ownership of the means of production?",
-                options: ["Capitalism", "Socialism", "Fascism", "Anarchism"],
-                answer: 1,
-                explanation: "Socialism advocates for collective or public ownership of the means of production."
-            }
-        ];
-
-        // Current Events Questions (April 2026)
-        const currentEventsQuestions = [
-            {
-                question: "Which country's April 2026 election resulted in its first female president?",
-                options: ["Japan", "South Korea", "Mexico", "Turkey"],
-                answer: 2,
-                explanation: "Claudia Sheinbaum won Mexico's presidential election on April 2, 2026, becoming the country's first female president with 58% of the vote."
-            },
-            {
-                question: "What was the main outcome of the April 2026 NATO summit?",
-                options: [
-                    "Ukraine joined NATO",
-                    "New rapid-response force for Eastern Europe",
-                    "NATO announced dissolution by 2030",
-                    "Turkey withdrew from NATO"
-                ],
-                answer: 1,
-                explanation: "NATO created a 300,000-strong rapid-response force for Eastern Europe with permanent bases in Poland, Romania, and the Baltic states."
-            },
-            {
-                question: "Which Latin American country experienced massive protests in April 2026 against pension reforms?",
-                options: ["Argentina", "Chile", "Colombia", "Mexico"],
-                answer: 1,
-                explanation: "Chile saw its largest protests since 2019 as President Boric's pension reform proposal sparked nationwide demonstrations."
-            },
-            {
-                question: "What significant diplomatic development occurred between Iran and Saudi Arabia in April 2026?",
-                options: [
-                    "They signed a mutual defense pact",
-                    "They reopened embassies after 7 years",
-                    "They agreed to joint oil production cuts",
-                    "Saudi Arabia recognized Israel with Iran's approval"
-                ],
-                answer: 1,
-                explanation: "Iran and Saudi Arabia officially reopened their embassies on April 5, 2026, restoring diplomatic ties."
-            },
-            {
-                question: "Which U.S. state passed a controversial 'digital privacy' law in April 2026?",
-                options: ["California", "Texas", "Florida", "New York"],
-                answer: 2,
-                explanation: "Florida's HB 1 law bans social media accounts for children under 16 and requires age verification."
-            }
-        ];
-
-        // DOM Elements
-        const orgContainer = document.getElementById('org-container');
-        const contactsContainer = document.getElementById('contacts-container');
-        const quizModal = document.getElementById('quiz-modal');
-        const quizQuestion = document.getElementById('quiz-question');
-        const quizOptions = document.getElementById('quiz-options');
-        const quizProgress = document.getElementById('quiz-progress');
-        const quizResults = document.getElementById('quiz-results');
-        const quizScore = document.getElementById('quiz-score');
-        const quizFeedback = document.getElementById('quiz-feedback');
-        const quizDetails = document.getElementById('quiz-details');
-        const orgModal = document.getElementById('org-modal');
-        const contactModal = document.getElementById('contact-modal');
-        const toast = document.getElementById('toast');
-        const installPrompt = document.getElementById('installPrompt');
-
-        // Initialize App
-        document.addEventListener('DOMContentLoaded', function() {
-            // Load sample data
-            appState.organizations = JSON.parse(localStorage.getItem('organizations')) || sampleOrganizations;
-            appState.contacts = JSON.parse(localStorage.getItem('contacts')) || sampleContacts;
-
-            // Render UI
-            renderOrganizations();
-            renderContacts();
-
-            // Set up event listeners
-            document.getElementById('org-form').addEventListener('submit', addOrganization);
-            document.getElementById('contact-form').addEventListener('submit', addContact);
-            document.getElementById('installButton').addEventListener('click', installPWA);
-
-            // Check for dark mode preference
-            if (localStorage.getItem('darkMode') === 'true') {
-                document.body.classList.add('dark');
-            }
-
-            // Check if already installed
-            if (window.matchMedia('(display-mode: standalone)').matches) {
-                installPrompt.classList.add('hidden');
-            }
-
-            // Register service worker
-            if ('serviceWorker' in navigator) {
-                const serviceWorkerBlob = new Blob([document.getElementById('sw-template').textContent], {type: 'application/javascript'});
-                const serviceWorkerUrl = URL.createObjectURL(serviceWorkerBlob);
-
-                navigator.serviceWorker.register(serviceWorkerUrl)
-                    .then(registration => console.log('ServiceWorker registered'))
-                    .catch(err => console.log('ServiceWorker registration failed: ', err));
-            }
-        });
-
-        // Tab Switching
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
-            document.getElementById(tabId).classList.add('active');
-        }
-
-        // Show Toast
-        function showToast(message, type = 'success') {
-            toast.textContent = message;
-            toast.classList.add('active');
-            setTimeout(() => {
-                toast.classList.remove('active');
-            }, 3000);
-        }
-
-        // Organization Functions
-        function renderOrganizations() {
-            orgContainer.innerHTML = '';
-            const filterType = document.getElementById('type-filter').value;
-            const filterStatus = document.getElementById('status-filter').value;
-            const searchTerm = document.getElementById('search-input').value.toLowerCase();
-
-            appState.organizations
-                .filter(org => {
-                    const typeMatch = filterType === 'all' || org.type === filterType;
-                    const statusMatch = filterStatus === 'all' || org.status === filterStatus;
-                    const searchMatch = searchTerm === '' ||
-                                       org.name.toLowerCase().includes(searchTerm) ||
-                                       org.description.toLowerCase().includes(searchTerm);
-                    return typeMatch && statusMatch && searchMatch;
-                })
-                .forEach(org => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
-                            <h3>${org.name}</h3>
-                            <i class="fas fa-heart${org.favorite ? '' : '-o'}" style="cursor:pointer;color:${org.favorite ? 'var(--w)' : 'inherit'}" onclick="event.stopPropagation(); toggleFavorite('${org.id}')"></i>
-                        </div>
-                        <p style="margin-bottom:1rem;color:var(--text-muted);">${org.description}</p>
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-                            <div>
-                                <span class="status-badge status-${org.status}" onclick="event.stopPropagation(); cycleStatus('${org.id}')">
-                                    ${org.status.charAt(0).toUpperCase() + org.status.slice(1)}
-                                </span>
-                            </div>
-                            <div style="font-size:0.8rem;color:var(--text-muted);">
-                                <span>${org.type}</span> • <span>${org.country}</span>
-                            </div>
-                        </div>
-                        ${org.deadline ? `<div style="background:rgba(var(--d),0.1);color:rgba(var(--d));padding:0.25rem 0.5rem;border-radius:4px;font-size:0.8rem;margin-bottom:1rem;">
-                            Deadline: ${new Date(org.deadline).toLocaleDateString()}
-                        </div>` : ''}
-                        <div style="display:flex;gap:0.5rem;">
-                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); openNotesModal('${org.id}')">
-                                <i class="fas fa-sticky-note"></i> Notes
-                            </button>
-                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); window.open('${org.website}', '_blank')">
-                                <i class="fas fa-external-link-alt"></i> Visit
-                            </button>
-                        </div>
-                    `;
-                    card.onclick = () => selectOrg(org.id);
-                    orgContainer.appendChild(card);
-                });
-        }
-
-        function cycleStatus(orgId) {
-            const org = appState.organizations.find(o => o.id === orgId);
-            if (!org) return;
-
-            const statusOrder = ['pending', 'applied', 'rejected'];
-            const currentIndex = statusOrder.indexOf(org.status);
-            const nextIndex = (currentIndex + 1) % statusOrder.length;
-            org.status = statusOrder[nextIndex];
-
-            saveToLocalStorage();
-            renderOrganizations();
-            showToast(`Status updated to ${org.status}`);
-        }
-
-        function toggleFavorite(orgId) {
-            const org = appState.organizations.find(o => o.id === orgId);
-            if (!org) return;
-
-            org.favorite = !org.favorite;
-            saveToLocalStorage();
-            renderOrganizations();
-        }
-
-        function openNotesModal(orgId) {
-            const org = appState.organizations.find(o => o.id === orgId);
-            if (!org) return;
-
-            showToast(`Notes feature for ${org.name} would open here`);
-        }
-
-        function selectOrg(orgId) {
-            const org = appState.organizations.find(o => o.id === orgId);
-            if (!org) return;
-
-            showToast(`Selected: ${org.name}`);
-        }
-
-        function openAddOrgModal() {
-            orgModal.classList.add('active');
-        }
-
-        function closeOrgModal() {
-            orgModal.classList.remove('active');
-        }
-
-        function addOrganization(e) {
-            e.preventDefault();
-
-            const newOrg = {
-                id: 'org-' + Date.now(),
-                name: document.getElementById('org-name').value,
-                type: document.getElementById('org-type').value,
-                country: document.getElementById('org-country').value,
-                description: document.getElementById('org-description').value,
-                website: document.getElementById('org-website').value,
-                status: 'pending',
-                favorite: false,
-                notes: '',
-                deadline: document.getElementById('org-deadline').value || null
-            };
-
-            appState.organizations.push(newOrg);
-            saveToLocalStorage();
-            renderOrganizations();
-            closeOrgModal();
-            showToast('Organization added successfully!');
-            document.getElementById('org-form').reset();
-        }
-
-        function filterOrgs() {
-            renderOrganizations();
-        }
-
-        function searchOrgs() {
-            renderOrganizations();
-        }
-
-        // Contact Functions
-        function renderContacts() {
-            contactsContainer.innerHTML = '';
-            const searchTerm = document.getElementById('contact-search').value.toLowerCase();
-
-            appState.contacts
-                .filter(contact => {
-                    return searchTerm === '' ||
-                           contact.name.toLowerCase().includes(searchTerm) ||
-                           contact.organization.toLowerCase().includes(searchTerm) ||
-                           contact.position.toLowerCase().includes(searchTerm);
-                })
-                .forEach(contact => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <h3>${contact.name}</h3>
-                        <p style="margin-bottom:1rem;color:var(--text-muted);">
-                            <strong>${contact.position}</strong> at ${contact.organization}
-                        </p>
-                        <div style="margin-bottom:1rem;">
-                            ${contact.email ? `<div style="margin-bottom:0.5rem;"><i class="fas fa-envelope"></i> ${contact.email}</div>` : ''}
-                            ${contact.phone ? `<div><i class="fas fa-phone"></i> ${contact.phone}</div>` : ''}
-                        </div>
-                        ${contact.notes ? `<div style="background:rgba(var(--p),0.05);padding:1rem;border-radius:6px;">
-                            <strong>Notes:</strong> ${contact.notes}
-                        </div>` : ''}
-                        <div style="display:flex;gap:0.5rem;margin-top:1rem;">
-                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); editContact('${contact.id}')">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <button class="btn btn-secondary btn-small" onclick="event.stopPropagation(); contactEmail('${contact.id}')">
-                                <i class="fas fa-envelope"></i> Email
-                            </button>
-                        </div>
-                    `;
-                    contactsContainer.appendChild(card);
-                });
-        }
-
-        function openAddContactModal() {
-            contactModal.classList.add('active');
-        }
-
-        function closeContactModal() {
-            contactModal.classList.remove('active');
-        }
-
-        function addContact(e) {
-            e.preventDefault();
-
-            const newContact = {
-                id: 'contact-' + Date.now(),
-                name: document.getElementById('contact-name').value,
-                organization: document.getElementById('contact-org').value,
-                position: document.getElementById('contact-position').value,
-                email: document.getElementById('contact-email').value,
-                phone: document.getElementById('contact-phone').value,
-                notes: document.getElementById('contact-notes').value
-            };
-
-            appState.contacts.push(newContact);
-            saveToLocalStorage();
-            renderContacts();
-            closeContactModal();
-            showToast('Contact added successfully!');
-            document.getElementById('contact-form').reset();
-        }
-
-        function searchContacts() {
-            renderContacts();
-        }
-
-        // Quiz Functions
-        function startQuiz(quizType) {
-            appState.currentQuizType = quizType;
-            appState.currentQuestionIndex = 0;
-            appState.quizAnswers = [];
-
-            if (quizType === 'political-theory') {
-                appState.currentQuiz = [...politicalTheoryQuestions].sort(() => 0.5 - Math.random()).slice(0, 10);
-            } else if (quizType === 'current-events') {
-                appState.currentQuiz = [...currentEventsQuestions].sort(() => 0.5 - Math.random()).slice(0, 5);
-            } else {
-                appState.currentQuiz = [...politicalTheoryQuestions].sort(() => 0.5 - Math.random()).slice(0, 5);
-            }
-
-            showQuizQuestion();
-            quizModal.classList.add('active');
-            document.getElementById('quiz-modal-title').textContent =
-                quizType === 'political-theory' ? 'Political Theory Quiz' :
-                quizType === 'current-events' ? 'Current Events Quiz' :
-                quizType.charAt(0).toUpperCase() + quizType.slice(1) + ' Quiz';
-        }
-
-        function showQuizQuestion() {
-            const question = appState.currentQuiz[appState.currentQuestionIndex];
-            quizQuestion.textContent = question.question;
-
-            // Update progress bar
-            const progress = ((appState.currentQuestionIndex + 1) / appState.currentQuiz.length) * 100;
-            quizProgress.style.width = `${progress}%`;
-
-            // Clear previous options
-            quizOptions.innerHTML = '';
-
-            // Add new options
-            question.options.forEach((option, index) => {
-                const optionElement = document.createElement('div');
-                optionElement.className = 'option-card';
-                optionElement.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
-                optionElement.onclick = () => selectQuizOption(index, question.answer);
-                quizOptions.appendChild(optionElement);
-            });
-
-            // Update navigation buttons
-            document.getElementById('quiz-prev').disabled = appState.currentQuestionIndex === 0;
-            document.getElementById('quiz-next').textContent =
-                appState.currentQuestionIndex === appState.currentQuiz.length - 1 ? 'Finish Quiz' : 'Next';
-        }
-
-        function selectQuizOption(selectedIndex, correctIndex) {
-            const options = document.querySelectorAll('#quiz-options .option-card');
-
-            // Mark selected option
-            options[selectedIndex].classList.add(selectedIndex === correctIndex ? 'correct' : 'incorrect');
-
-            // Record answer
-            appState.quizAnswers.push({
-                question: appState.currentQuiz[appState.currentQuestionIndex].question,
-                selected: selectedIndex,
-                correct: correctIndex,
-                isCorrect: selectedIndex === correctIndex
-            });
-
-            // Disable all options
-            options.forEach(opt => {
-                opt.style.pointerEvents = 'none';
-            });
-        }
-
-        function nextQuizQuestion() {
-            if (appState.currentQuestionIndex < appState.currentQuiz.length - 1) {
-                appState.currentQuestionIndex++;
-                showQuizQuestion();
-            } else {
-                showQuizResults();
-            }
-        }
-
-        function prevQuizQuestion() {
-            if (appState.currentQuestionIndex > 0) {
-                appState.currentQuestionIndex--;
-                showQuizQuestion();
-            }
-        }
-
-        function showQuizResults() {
-            const correctAnswers = appState.quizAnswers.filter(a => a.isCorrect).length;
-            const score = Math.round((correctAnswers / appState.currentQuiz.length) * 100);
-
-            quizScore.textContent = `${score}%`;
-            quizFeedback.textContent =
-                score === 100 ? "Perfect score! You're extremely well-informed." :
-                score >= 80 ? "Excellent! You're really keeping up with current events." :
-                score >= 60 ? "Good job! You've got the main points." :
-                "Keep studying to improve your score!";
-
-            // Show detailed results
-            quizDetails.innerHTML = appState.quizAnswers.map((answer, i) => {
-                const question = appState.currentQuiz[i];
-                return `
-                    <div style="margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
-                        <div style="font-weight:600;margin-bottom:0.5rem;">${i+1}. ${question.question}</div>
-                        <div style="color:${answer.isCorrect ? 'var(--s)' : 'var(--d)'};font-weight:600;">
-                            ${answer.isCorrect ? '✓ Correct' : '✗ Incorrect'} - You selected: ${question.options[answer.selected]}
-                        </div>
-                        <div style="margin-top:0.5rem;color:var(--s);font-weight:600;">
-                            Correct answer: ${question.options[answer.correct]}
-                        </div>
-                        <div style="margin-top:0.5rem;font-style:italic;">${question.explanation}</div>
-                    </div>
-                `;
-            }).join('');
-
-            // Switch to results view
-            document.getElementById('quiz-content').style.display = 'none';
-            quizResults.style.display = 'block';
-        }
-
-        function restartQuiz() {
-            quizResults.style.display = 'none';
-            document.getElementById('quiz-content').style.display = 'block';
-            appState.currentQuestionIndex = 0;
-            appState.quizAnswers = [];
-            showQuizQuestion();
-        }
-
-        function closeQuizModal() {
-            quizModal.classList.remove('active');
-        }
-
-        // Utility Functions
-        function saveToLocalStorage() {
-            localStorage.setItem('organizations', JSON.stringify(appState.organizations));
-            localStorage.setItem('contacts', JSON.stringify(appState.contacts));
-        }
-
-        function installPWA() {
-            installPrompt.classList.add('hidden');
-            // In a real implementation, this would trigger the install prompt
-            showToast('Installation would be triggered here');
-        }
-    </script>
+      </div>
+      <div class="np" id="np-${o.id}"><textarea placeholder="Notes, contacts, tips…" onchange="saveNote('${o.id}',this.value)">${o.notes||''}</textarea></div>
+    </div>`;
+  }).join('');
+}
+
+function cycleStatus(id){
+  const o=S.orgs.find(x=>x.id===id);if(!o)return;
+  const ord=['pending','applied','interview','offer','rejected'];
+  o.status=ord[(ord.indexOf(o.status)+1)%ord.length];
+  save();renderOrgs();renderStats();toast(`${o.name} → ${o.status}`,'ok');
+}
+function toggleFav(id){const o=S.orgs.find(x=>x.id===id);if(o){o.favorite=!o.favorite;save();renderOrgs();}}
+function toggleNotes(id){document.getElementById('np-'+id)?.classList.toggle('open');}
+function saveNote(id,v){const o=S.orgs.find(x=>x.id===id);if(o){o.notes=v;save();}}
+function deleteOrg(id){if(!confirm('Delete this organization?'))return;S.orgs=S.orgs.filter(o=>o.id!==id);save();renderOrgs();renderStats();toast('Organization removed','info');}
+
+function editOrg(id){
+  const o=S.orgs.find(x=>x.id===id);if(!o)return;
+  S.editOrgId=id;
+  document.getElementById('omt').textContent='Edit Organization';
+  document.getElementById('osb').textContent='Save Changes';
+  document.getElementById('on').value=o.name;
+  document.getElementById('oco').value=o.country;
+  document.getElementById('oty').value=o.type;
+  document.getElementById('ost').value=o.status;
+  document.getElementById('ode').value=o.description;
+  document.getElementById('owe').value=o.website||'';
+  document.getElementById('odl').value=o.deadline||'';
+  document.getElementById('ono').value=o.notes||'';
+  document.getElementById('org-modal').classList.add('active');
+}
+function openAddOrgModal(){
+  S.editOrgId=null;
+  document.getElementById('omt').textContent='Add Organization';
+  document.getElementById('osb').textContent='Add Organization';
+  document.getElementById('org-form').reset();
+  document.getElementById('oco').value='France';
+  document.getElementById('org-modal').classList.add('active');
+}
+function closeOrgModal(){document.getElementById('org-modal').classList.remove('active');S.editOrgId=null;}
+function handleOrgSubmit(e){
+  e.preventDefault();
+  const d={name:document.getElementById('on').value.trim(),country:document.getElementById('oco').value.trim(),type:document.getElementById('oty').value,status:document.getElementById('ost').value,description:document.getElementById('ode').value.trim(),website:document.getElementById('owe').value.trim(),deadline:document.getElementById('odl').value||null,notes:document.getElementById('ono').value.trim()};
+  if(S.editOrgId){const o=S.orgs.find(x=>x.id===S.editOrgId);if(o)Object.assign(o,d);toast('Organization updated','ok');}
+  else{S.orgs.push({id:'o'+Date.now(),favorite:false,...d});toast('Organization added','ok');}
+  save();renderOrgs();renderStats();closeOrgModal();
+}
+
+// ── CONTACTS ──────────────────────────────────────────────
+function renderContacts(){
+  const q=document.getElementById('cs').value.toLowerCase(), of=document.getElementById('cof').value;
+  const allOrgs=[...new Set(S.contacts.map(c=>c.organization).filter(Boolean))].sort();
+  const sel=document.getElementById('cof');const cv=sel.value;
+  sel.innerHTML='<option value="all">All Organizations</option>'+allOrgs.map(o=>`<option value="${o}"${cv===o?' selected':''}>${o}</option>`).join('');
+  const cs=S.contacts.filter(c=>(of==='all'||c.organization===of)&&(q===''||c.name.toLowerCase().includes(q)||(c.organization||'').toLowerCase().includes(q)||(c.position||'').toLowerCase().includes(q)));
+  const el=document.getElementById('contacts');
+  if(!cs.length){el.innerHTML='<div class="empty" style="grid-column:1/-1"><i class="fas fa-user-slash"></i><p>No contacts found.</p></div>';return;}
+  el.innerHTML=cs.map(c=>{
+    const ini=c.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+    let fu='';
+    if(c.followup){const d=Math.ceil((new Date(c.followup)-new Date())/86400000);fu=`<span class="fu${d<=3?' due':''}"><i class="fas fa-clock"></i> Follow up ${d<0?Math.abs(d)+'d overdue':d===0?'today':'in '+d+'d'}</span>`;}
+    return `<div class="card">
+      <div class="ch"><div class="av">${ini}</div><div style="flex:1"><div class="cn">${c.name}</div><div class="cr">${c.position||''}${c.position&&c.organization?' · ':''}${c.organization||''}</div>${c.email?`<div class="ci"><i class="fas fa-envelope" style="font-size:.7em"></i>${c.email}</div>`:''} ${c.phone?`<div class="ci"><i class="fas fa-phone" style="font-size:.7em"></i>${c.phone}</div>`:''}</div></div>
+      ${c.notes?`<div class="cno">${c.notes}</div>`:''}
+      <div class="cf">${fu}<div style="display:flex;gap:4px">${c.email?`<a class="btn bgh bs" href="mailto:${c.email}" title="Email"><i class="fas fa-envelope"></i></a>`:''}${c.linkedin?`<a class="btn bgh bs" href="${c.linkedin}" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>`:''}<button class="btn bgh bs" onclick="editContact('${c.id}')" title="Edit"><i class="fas fa-edit"></i></button><button class="btn bd bs" onclick="deleteContact('${c.id}')" title="Delete"><i class="fas fa-trash"></i></button></div></div>
+    </div>`;
+  }).join('');
+}
+function openAddContactModal(){S.editConId=null;document.getElementById('cmt').textContent='Add Contact';document.getElementById('contact-form').reset();document.getElementById('contact-modal').classList.add('active');}
+function closeContactModal(){document.getElementById('contact-modal').classList.remove('active');S.editConId=null;}
+function editContact(id){
+  const c=S.contacts.find(x=>x.id===id);if(!c)return;
+  S.editConId=id;document.getElementById('cmt').textContent='Edit Contact';
+  document.getElementById('cna').value=c.name;document.getElementById('cor').value=c.organization||'';
+  document.getElementById('cpo').value=c.position||'';document.getElementById('cem').value=c.email||'';
+  document.getElementById('cph').value=c.phone||'';document.getElementById('cli').value=c.linkedin||'';
+  document.getElementById('cfu').value=c.followup||'';document.getElementById('cno').value=c.notes||'';
+  document.getElementById('contact-modal').classList.add('active');
+}
+function deleteContact(id){if(!confirm('Delete this contact?'))return;S.contacts=S.contacts.filter(c=>c.id!==id);save();renderContacts();renderStats();toast('Contact removed','info');}
+function handleContactSubmit(e){
+  e.preventDefault();
+  const d={name:document.getElementById('cna').value.trim(),organization:document.getElementById('cor').value.trim(),position:document.getElementById('cpo').value.trim(),email:document.getElementById('cem').value.trim(),phone:document.getElementById('cph').value.trim(),linkedin:document.getElementById('cli').value.trim(),followup:document.getElementById('cfu').value||null,notes:document.getElementById('cno').value.trim()};
+  if(S.editConId){const c=S.contacts.find(x=>x.id===S.editConId);if(c)Object.assign(c,d);toast('Contact updated','ok');}
+  else{S.contacts.push({id:'c'+Date.now(),...d});toast('Contact added','ok');}
+  save();renderContacts();renderStats();closeContactModal();
+}
+
+// ── QUIZZES ───────────────────────────────────────────────
+function renderQuizGrid(){
+  document.getElementById('quiz-grid').innerHTML=Object.entries(QUIZZES).map(([k,qz])=>{
+    const sc=S.quizScores[k];
+    return `<div class="qc" onclick="startQuiz('${k}')">
+      <div class="qi"><i class="fas ${qz.icon}"></i></div>
+      <h3>${qz.title}</h3><p style="font-size:.78rem">${qz.tag}</p>
+      <div class="qcf"><span class="qct">${qz.questions.length} questions</span>
+      ${sc!=null?`<span class="qsb">${sc}% last</span>`:`<span class="qsb ns">Not attempted</span>`}</div>
+    </div>`;
+  }).join('');
+}
+
+function startQuiz(k){
+  const qz=QUIZZES[k];if(!qz)return;
+  S.quizType=k;S.quizIdx=0;S.quizAnswers=[];
+  S.quiz=[...qz.questions].sort(()=>Math.random()-.5);
+  document.getElementById('qmtag').textContent=qz.tag;
+  document.getElementById('qmt').textContent=qz.title;
+  document.getElementById('qview').style.display='block';
+  document.getElementById('qres').style.display='none';
+  document.getElementById('quiz-modal').classList.add('active');
+  renderQuizQ();
+}
+
+function renderQuizQ(){
+  const q=S.quiz[S.quizIdx];
+  const pct=(S.quizIdx/S.quiz.length)*100;
+  document.getElementById('qpf').style.width=pct+'%';
+  document.getElementById('qqn').textContent=`Question ${S.quizIdx+1} of ${S.quiz.length}`;
+  document.getElementById('qqt').textContent=q.q;
+  document.getElementById('qctr').textContent=`${S.quizAnswers.length} answered`;
+  document.getElementById('qexpl').className='eb';
+  document.getElementById('qexpl').textContent='';
+  const nb=document.getElementById('qnxt');
+  nb.textContent=S.quizIdx===S.quiz.length-1?'Finish':'Next';
+  nb.disabled=true;
+  nb.style.opacity='0.4';
+  document.getElementById('qopts').innerHTML=q.opts.map((opt,i)=>{
+    const ltr=String.fromCharCode(65+i);
+    return `<button class="ob" onclick="selectOpt(${i})" id="ob${i}"><span class="ol-l">${ltr}</span>${opt}</button>`;
+  }).join('');
+}
+
+function selectOpt(idx){
+  // prevent double-answering
+  if(!document.getElementById('qnxt').disabled===false)return;
+  const q=S.quiz[S.quizIdx];
+  const correct=idx===q.a;
+  S.quizAnswers.push({qi:S.quizIdx,selected:idx,correct:q.a,isCorrect:correct});
+  // style all options
+  q.opts.forEach((_,i)=>{
+    const btn=document.getElementById('ob'+i);
+    if(!btn)return;
+    btn.classList.add('disabled');
+    btn.onclick=null;
+    if(i===q.a)btn.classList.add('correct');
+    else if(i===idx&&!correct)btn.classList.add('wrong');
+  });
+  // show explanation
+  const expl=document.getElementById('qexpl');
+  expl.textContent=q.e;expl.classList.add('show');
+  // enable next
+  const nb=document.getElementById('qnxt');
+  nb.disabled=false;nb.style.opacity='1';
+  document.getElementById('qctr').textContent=`${S.quizAnswers.length} answered`;
+}
+
+function quizNext(){
+  if(S.quizIdx<S.quiz.length-1){S.quizIdx++;renderQuizQ();}
+  else showQuizResults();
+}
+
+function showQuizResults(){
+  const corr=S.quizAnswers.filter(a=>a.isCorrect).length;
+  const sc=Math.round((corr/S.quiz.length)*100);
+  S.quizScores[S.quizType]=sc;save();renderQuizGrid();renderSkills();
+  document.getElementById('rsn').textContent=sc+'%';
+  document.getElementById('rsl').textContent=sc===100?'Perfect score.':sc>=80?'Excellent — strong knowledge.':sc>=60?'Good foundation. Review the misses.':sc>=40?'Keep studying. Review explanations.':'More revision needed.';
+  document.getElementById('rsb').textContent=`${corr} correct out of ${S.quiz.length}`;
+  document.getElementById('rdet').innerHTML=S.quizAnswers.map((a,i)=>{
+    const q=S.quiz[a.qi];
+    return `<div class="rd"><div class="rq">${i+1}. ${q.q}</div>
+      <div class="ra ${a.isCorrect?'ok':'bad'}"><i class="fas ${a.isCorrect?'fa-check-circle':'fa-times-circle'}"></i>${a.isCorrect?'Correct':`You chose: ${q.opts[a.selected]}`}</div>
+      ${!a.isCorrect?`<div class="ra ok"><i class="fas fa-check-circle"></i>Answer: ${q.opts[a.correct]}</div>`:''}
+      <div class="re">${q.e}</div></div>`;
+  }).join('');
+  document.getElementById('qview').style.display='none';
+  document.getElementById('qres').style.display='block';
+}
+function restartQuiz(){startQuiz(S.quizType);}
+function closeQuizModal(){document.getElementById('quiz-modal').classList.remove('active');}
+
+// ── DEADLINES ─────────────────────────────────────────────
+function renderDeadlines(){
+  const wd=S.orgs.filter(o=>o.deadline).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  const dtl=document.getElementById('dtl');
+  if(!wd.length){dtl.innerHTML='<p style="font-size:.83rem;color:var(--muted)">No deadlines set. Add deadlines when editing organizations.</p>';}
+  else{dtl.innerHTML=wd.map(o=>{
+    const d=Math.ceil((new Date(o.deadline)-new Date())/86400000);
+    const dc=d<0?'done':d<=14?'urgent':'';
+    const dl=d<0?`Passed ${Math.abs(d)}d ago`:d===0?'Due TODAY':`${d} days remaining`;
+    const dlc=d<0?'ok':d<=7?'urgent':d<=30?'soon':'ok';
+    return `<div class="di"><div class="dd ${dc}"></div><div class="ddate">${new Date(o.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div><div class="dname">${o.name}</div><div class="ddays ${dlc}">${dl}</div></div>`;
+  }).join('');}
+  const sc={pending:0,applied:0,interview:0,offer:0,rejected:0};
+  S.orgs.forEach(o=>{if(sc[o.status]!==undefined)sc[o.status]++;});
+  const tot=S.orgs.length||1;
+  document.getElementById('aprog').innerHTML=Object.entries(sc).filter(([,n])=>n>0).map(([s,n])=>
+    `<div class="skr"><div class="skl">${s.charAt(0).toUpperCase()+s.slice(1)}</div><div class="skb"><div class="skf" style="width:${n/tot*100}%"></div></div><div class="skp">${n}</div></div>`
+  ).join('');
+  document.getElementById('chk').innerHTML=S.checklist.map(item=>
+    `<div class="cli"><div class="clb${item.done?' done':''}" onclick="toggleCheck(${item.id})">${item.done?'<i class="fas fa-check"></i>':''}</div><span class="cll${item.done?' done':''}">${item.label}</span></div>`
+  ).join('');
+}
+function toggleCheck(id){const it=S.checklist.find(x=>x.id===id);if(it){it.done=!it.done;save();renderDeadlines();}}
+
+// ── INTERVIEW ─────────────────────────────────────────────
+function startInterview(type){
+  S.ivType=type;S.ivIdx=0;
+  document.getElementById('ibox').style.display='block';
+  document.getElementById('iempty').style.display='none';
+  document.getElementById('ilabel').textContent=INTERVIEWS[type].label;
+  renderIQ();
+}
+function renderIQ(){
+  const iv=INTERVIEWS[S.ivType], q=iv.qs[S.ivIdx];
+  document.getElementById('iq').textContent=q.q;
+  document.getElementById('itip').innerHTML=`<strong>💡 Tip:</strong> ${q.tip}`;
+  document.getElementById('inotes').value='';
+  document.getElementById('isam').textContent=q.s;
+  document.getElementById('isam').classList.remove('show');
+}
+function toggleSam(){document.getElementById('isam').classList.toggle('show');}
+function nextIQ(){const iv=INTERVIEWS[S.ivType];S.ivIdx=(S.ivIdx+1)%iv.qs.length;renderIQ();if(S.ivIdx===0)toast('Back to question 1','info');}
+
+// ── CV ────────────────────────────────────────────────────
+function loadCV(k,btn){
+  document.querySelectorAll('.cvt').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const el=document.getElementById('cvp');
+  el.classList.remove('empty');
+  el.innerHTML=CVS[k];
+}
+function printCV(){
+  const el=document.getElementById('cvp');
+  if(el.classList.contains('empty')){toast('Select a template first','err');return;}
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>CV</title><style>body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:20px}@media print{body{margin:0;padding:20px}}</style></head><body>${el.innerHTML}</body></html>`);
+  w.document.close();w.print();
+}
+function copyCV(){
+  const el=document.getElementById('cvp');
+  if(el.classList.contains('empty')){toast('Select a template first','err');return;}
+  navigator.clipboard.writeText(el.innerText).then(()=>toast('CV text copied','ok'));
+}
+
+// ── SKILLS ────────────────────────────────────────────────
+function renderSkills(){
+  const skills=[
+    {l:'Current Events',k:'current-events'},{l:'Political Theory',k:'political-theory'},
+    {l:'EU & Institutions',k:'eu-institutions'},{l:'International Relations',k:'international-relations'},
+    {l:'Policy Analysis',k:'policy-analysis'},{l:'Debate & Rhetoric',k:'debate-skills'}
+  ];
+  document.getElementById('skbars').innerHTML=skills.map(s=>{
+    const sc=S.quizScores[s.k]||0;
+    return `<div class="skr"><div class="skl">${s.l}</div><div class="skb"><div class="skf" style="width:${sc}%"></div></div><div class="skp">${sc?sc+'%':'–'}</div></div>`;
+  }).join('');
+  const hist=Object.entries(S.quizScores);
+  document.getElementById('qhist').innerHTML=hist.length?hist.map(([k,sc])=>{
+    const qz=QUIZZES[k];
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:.82rem;color:var(--dim)">${qz?qz.title:k}</span><span style="font-size:.85rem;font-weight:600;color:${sc>=80?'var(--sage)':sc>=60?'var(--warning)':'var(--danger)'}">${sc}%</span></div>`;
+  }).join(''):'<p style="font-size:.82rem;color:var(--muted)">Complete quizzes to see your history here.</p>';
+}
+
+// ── READING ───────────────────────────────────────────────
+function renderReading(){
+  document.getElementById('rdlist').innerHTML=Object.entries(READING).map(([sec,books])=>
+    `<div class="card"><h3 style="color:var(--text);margin-bottom:12px">${sec}</h3>${books.map((b,i)=>`
+      <div class="ri"><div class="rinum">${i+1}</div><div class="rco"><h4>${b.t}</h4><p>${b.a}</p><p style="margin-top:3px">${b.n}</p><span class="rtag" style="color:${b.tc};border-color:${b.tc}40;background:${b.tc}10">${b.tag}</span></div></div>`).join('')}
+    </div>`
+  ).join('');
+}
+
+// ── EXPORT/IMPORT ─────────────────────────────────────────
+function exportAllData(){
+  const blob=new Blob([JSON.stringify({orgs:S.orgs,contacts:S.contacts,quizScores:S.quizScores,checklist:S.checklist,exported:new Date().toISOString()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`political-hub-${new Date().toISOString().slice(0,10)}.json`;a.click();
+  toast('Data exported','ok');
+}
+function importData(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json';
+  inp.onchange=e=>{const f=e.target.files[0];const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.orgs)S.orgs=d.orgs;if(d.contacts)S.contacts=d.contacts;if(d.quizScores)S.quizScores=d.quizScores;if(d.checklist)S.checklist=d.checklist;save();renderStats();renderOrgs();renderContacts();renderQuizGrid();renderSkills();toast('Data imported','ok');}catch{toast('Invalid file','err');}};r.readAsText(f);};
+  inp.click();
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+let tt;
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast'),ic=document.getElementById('ti');
+  document.getElementById('tm').textContent=msg;
+  ic.className='ti '+type;
+  ic.innerHTML=type==='ok'?'<i class="fas fa-check-circle"></i>':type==='err'?'<i class="fas fa-times-circle"></i>':'<i class="fas fa-info-circle"></i>';
+  el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2800);
+}
+</script>
 </body>
 </html>
+
